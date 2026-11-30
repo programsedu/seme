@@ -165,9 +165,9 @@ const terms=c=>(LOC[c.t]||[[-30,0],[30,0]]).map(([x,y])=>{const q=rotp(x,y,c.r);
 const P=(t,id,x,y,r,o)=>Object.assign({t,id,x,y,r:r||0},o||{});
 
 const NAMES={bat:'Baterija',ac:'Izvor naizmenične struje',lamp:'Sijalica',sw:'Prekidač',btn:'Taster',chg:'Naizmenični prekidač',cross:'Unakrsni prekidač',motor:'Elektromotor',bell:'Zvonce',res:'Otpornik',rheo:'Reostat',ldr:'Fotootpornik',fuse:'Osigurač',amm:'Ampermetar',volt:'Voltmetar',diode:'Dioda',led:'LED (svetleća dioda)',out:'Utičnica'};
-const SYMD={bat:'Duža crta je plus (+), kraća minus (−) pol izvora.',ac:'Izvor naizmeničnog napona, npr. gradska mreža 230 V.',lamp:'Krug sa krstom: potrošač koji daje svetlost.',sw:'Pokretni kontakt ostaje u položaju u koji ga postaviš.',btn:'Kontakt je zatvoren samo dok ga držiš pritisnutog.',chg:'Spaja zajednički kontakt sa jednim od dva izlaza.',cross:'Ukršta ili ispravlja dva provodnika.',motor:'Pretvara električnu energiju u obrtanje.',bell:'Daje zvučni signal kada kroz njega teče struja.',res:'Pruža otpor proticanju struje; otpor se meri u omima (Ω).',rheo:'Otpornik čiji se otpor menja (strelica).',ldr:'Otpor mu se smanjuje kada je osvetljen.',fuse:'Prekida kolo kada struja postane prevelika.',amm:'Meri jačinu struje; vezuje se redno.',volt:'Meri napon; vezuje se paralelno.',diode:'Propušta struju samo u smeru trougla.',led:'Dioda koja svetli kada propušta struju.',out:'Priključno mesto za kućne aparate.'};
+const SYMD={bat:'Duža crta je plus (+), kraća minus (−) pol izvora.',ac:'Izvor naizmeničnog napona, npr. gradska mreža 230 V.',lamp:'Krug sa krstom: potrošač koji daje svetlost.',sw:'Kvadrat sa dva kontakta; pokretni kontakt ostaje u položaju u koji ga postaviš.',btn:'Kvadrat sa kontaktom koji je zatvoren samo dok držiš taster.',chg:'Spaja zajednički kontakt sa jednim od dva izlaza.',cross:'Ukršta ili ispravlja dva provodnika.',motor:'Pretvara električnu energiju u obrtanje.',bell:'Kupola na gredici; daje zvučni signal kada kroz njega teče struja.',res:'Pruža otpor proticanju struje; otpor se meri u omima (Ω).',rheo:'Otpornik čiji se otpor menja (strelica).',ldr:'Otpor mu se smanjuje kada je osvetljen.',fuse:'Prekida kolo kada struja postane prevelika.',amm:'Meri jačinu struje; vezuje se redno.',volt:'Meri napon; vezuje se paralelno.',diode:'Propušta struju samo u smeru trougla.',led:'Dioda koja svetli kada propušta struju.',out:'Krug sa dve rupice: priključno mesto za kućne aparate.'};
 const JNAMES={rt:'Razvodna tabla',rk:'Razvodna kutija',src:'Izvor (zvonski transformator)',jsw:'Jednopolni prekidač',jser:'Serijski prekidač',jnp:'Naizmenični prekidač',jup:'Unakrsni prekidač',jbtn:'Taster',lamp:'Sijalično mesto',bell:'Zvonce',out:'Utičnica',line:'Vod sa brojem provodnika'};
-const JSYMD={rt:'Ormarić sa osiguračima odakle polaze strujni krugovi.',rk:'Mesto gde se provodnici spajaju i granaju.',src:'Daje mali napon za zvonce.',jsw:'Krug sa jednom kosom crtom i jednom kvačicom.',jser:'Kao jednopolni, ali sa dve kvačice.',jnp:'Kose crte sa kvačicama na obe strane kruga.',jup:'Dve ukrštene kose crte sa kvačicama.',jbtn:'Krug sa tačkom u sredini.',lamp:'Mesto gde se postavlja svetiljka.',bell:'Isti simbol kao na dvopolnoj šemi.',out:'Polukrug sa crtom.',line:'Broj kosih crtica pokazuje koliko provodnika ide kroz vod.'};
+const JSYMD={rt:'Pravougaonik sa šrafiranim delom i kosom crtom; odatle polaze strujni krugovi.',rk:'Mesto gde se provodnici spajaju i granaju.',src:'Izvor naizmenične struje malog napona za zvonce.',jsw:'Krug sa jednom kosom crtom i jednom kvačicom.',jser:'Krug sa dve kose crte na obe strane, svaka sa kvačicom.',jnp:'Kosa crta kroz krug sa kvačicama na oba kraja.',jup:'Dve ukrštene kose crte sa kvačicama.',jbtn:'Dva kruga jedan u drugom.',lamp:'Mesto gde se postavlja svetiljka.',bell:'Kupola sa jednom nožicom.',out:'Luk sa crtom (monofazna utičnica).',line:'Broj kosih crtica pokazuje broj provodnika: // dvožilni, /// trožilni vod.'};
 const HINT={sw:'<b>prekidač</b> – uključi/isključi',btn:'<b>taster</b> – drži pritisnut',chg:'<b>naizmenični prekidač</b> – prebaci',cross:'<b>unakrsni prekidač</b> – ukrsti',lamp:'<b>sijalicu</b> – izvrni ili zavrni',bat:'<b>bateriju</b> – okreni polove',rheo:'<b>reostat</b> – promeni otpor',ldr:'<b>fotootpornik</b> – svetlo/mrak',out:'<b>utičnicu</b> – priključi aparat',fuse:'<b>pregoreli osigurač</b> – zameni ga',led:'<b>pregorelu LED</b> – zameni je'};
 
 const CATS=['Osnovna strujna kola','Električne instalacije','Merenja i zaštita','Elektronika i motori'];
@@ -225,16 +225,16 @@ const CIRC=[
  deco:[{t:'prizemlje',x:170,y:168},{t:'sprat',x:380,y:168},{t:'korespondentni provodnici',x:275,y:96}],
  desc:'Dva naizmenična prekidača omogućavaju da istu sijalicu pališ i gasiš sa dva mesta, na primer u prizemlju i na spratu ili na dva kraja hodnika. Prekidači su povezani sa dva korespondentna provodnika. Sijalica svetli kada su oba prekidača spojena na isti provodnik.',
  q:'Koliko provodnika ide od razvodne kutije do svakog naizmeničnog prekidača?',a:'Tri: fazni provodnik (dovod, odnosno odvod ka sijalici) i dva korespondentna provodnika.',
- jp:{vb:[560,310],sym:[{t:'rk',x:280,y:160,lbl:'RK',lp:[14,26,'start']},{t:'rt',x:60,y:250,lbl:'razvodna tabla',lp:[0,36]},{t:'jnp',x:120,y:70,act:'chg:NP1',lbl:'NP1 prizemlje',lp:[0,-24]},{t:'jnp',x:440,y:70,act:'chg:NP2',lbl:'NP2 sprat',lp:[0,-24]},{t:'lamp',x:280,y:60,lk:['S'],lbl:'S',lp:[20,5,'start']}],
-  ln:[{p:[[80,250],[280,250],[280,165]],n:2},{p:[[275,160],[120,160],[120,78]],n:3},{p:[[285,160],[440,160],[440,78]],n:3},{p:[[280,155],[280,70]],n:2}]}},
+ jp:{vb:[560,310],sym:[{t:'rk',x:280,y:160,lbl:'RK',lp:[14,26,'start']},{t:'rt',x:60,y:250,lbl:'razvodna tabla',lp:[0,36]},{t:'jnp',x:120,y:78,act:'chg:NP1',lbl:'NP1 prizemlje',lp:[0,-44]},{t:'jnp',x:440,y:78,act:'chg:NP2',lbl:'NP2 sprat',lp:[0,-44]},{t:'lamp',x:280,y:60,lk:['S'],lbl:'S',lp:[20,5,'start']}],
+  ln:[{p:[[80,250],[280,250],[280,165]],n:2},{p:[[275,160],[120,160],[120,86]],n:3},{p:[[285,160],[440,160],[440,86]],n:3},{p:[[280,155],[280,70]],n:2}]}},
 {id:'unakrsni',cat:1,title:'Unakrsni prekidač',kw:'unakrsni prekidac tri mesta hodnik naizmenicni',vb:[620,380],lv:230,lp:60,
  parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('chg','NP1',150,120),P('cross','UP',290,120),P('chg','NP2',430,120,180),P('lamp','S',540,240,90)],
  wires:[[[80,210],[80,120],[120,120]],[[180,105],[260,105]],[[180,135],[260,135]],[[320,105],[400,105]],[[320,135],[400,135]],[[460,120],[540,120],[540,210]],[[540,270],[540,340],[80,340],[80,270]]],init:{pos:{NP1:1}},
  deco:[{t:'mesto 1',x:150,y:168},{t:'mesto 2',x:290,y:168},{t:'mesto 3',x:430,y:168}],
  desc:'Kada svetlo treba paliti sa tri ili više mesta, između dva naizmenična prekidača postavlja se unakrsni. On ukršta ili ispravlja dva korespondentna provodnika, pa svako prebacivanje bilo kog prekidača menja stanje sijalice.',
  q:'Koliko je prekidača potrebno da bi se svetlo palilo sa četiri mesta?',a:'Dva naizmenična i dva unakrsna prekidača.',
- jp:{vb:[600,330],sym:[{t:'rk',x:300,y:180,lbl:'RK',lp:[-14,26,'end']},{t:'lamp',x:300,y:60,lk:['S'],lbl:'S',lp:[20,5,'start']},{t:'jnp',x:100,y:70,act:'chg:NP1',lbl:'NP1',lp:[0,-24]},{t:'jnp',x:500,y:70,act:'chg:NP2',lbl:'NP2',lp:[0,-24]},{t:'jup',x:300,y:290,act:'cross:UP',lbl:'UP',lp:[24,5,'start']},{t:'rt',x:110,y:290,lbl:'razvodna tabla',lp:[0,36]}],
-  ln:[{p:[[300,175],[300,70]],n:2},{p:[[295,180],[100,180],[100,78]],n:3},{p:[[305,180],[500,180],[500,78]],n:3},{p:[[300,185],[300,282]],n:4},{p:[[130,284],[296,183]],n:2}]}},
+ jp:{vb:[600,330],sym:[{t:'rk',x:300,y:180,lbl:'RK',lp:[12,24,'start']},{t:'lamp',x:300,y:60,lk:['S'],lbl:'S',lp:[20,5,'start']},{t:'jnp',x:100,y:78,act:'chg:NP1',lbl:'NP1',lp:[0,-44]},{t:'jnp',x:500,y:78,act:'chg:NP2',lbl:'NP2',lp:[0,-44]},{t:'jup',x:300,y:290,act:'cross:UP',lbl:'UP',lp:[24,5,'start']},{t:'rt',x:110,y:290,lbl:'razvodna tabla',lp:[0,36]}],
+  ln:[{p:[[300,175],[300,70]],n:2},{p:[[295,180],[100,180],[100,86]],n:3},{p:[[305,180],[500,180],[500,86]],n:3},{p:[[300,185],[300,282]],n:4},{p:[[130,284],[296,183]],n:2}]}},
 {id:'uticnica',cat:1,title:'Sijalica i utičnica',kw:'uticnica prikljucnica sijalica prekidac aparat grejalica',vb:[600,380],lv:230,lp:60,
  parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('fuse','O',160,100,0,{max:16,sub:'16 A'}),P('sw','P',300,100),P('lamp','S',420,220,90,{sub:'60 W'}),P('out','U',520,220,90,{P:1000})],
  wires:[[[80,210],[80,100],[130,100]],[[190,100],[230,100],[270,100]],[[330,100],[420,100],[420,190]],[[230,100],[230,50],[520,50],[520,190]],[[420,250],[420,330]],[[520,250],[520,330],[420,330],[80,330],[80,270]]],init:{on:{P:1,U:1}},
@@ -247,7 +247,7 @@ const CIRC=[
  wires:[[[100,170],[100,100],[230,100]],[[290,100],[400,100],[400,170]],[[400,230],[400,300],[100,300],[100,230]]],
  desc:'Zvonce radi samo dok je taster pritisnut. U kućama se napaja preko zvonskog transformatora malog napona (8–12 V), a ovde je prikazano sa baterijom. Taster se postavlja kod ulaznih vrata, a zvonce u stanu.',
  q:'Zašto se za zvonce koristi taster, a ne prekidač?',a:'Zvonce treba da zvoni samo dok neko drži dugme; prekidač bi ostao uključen.',
- jp:{vb:[520,250],sym:[{t:'src',x:60,y:140,lbl:'izvor',lp:[0,36]},{t:'rk',x:250,y:140,lbl:'RK',lp:[16,24,'start']},{t:'jbtn',x:250,y:55,act:'btn:T',lbl:'T ulazna vrata',lp:[-16,5,'end']},{t:'bell',x:432,y:140,lk:['Z'],lbl:'Z',lp:[0,34]}],
+ jp:{vb:[520,250],sym:[{t:'src',x:67,y:140,lbl:'izvor ~8 V',lp:[0,34]},{t:'rk',x:250,y:140,lbl:'RK',lp:[16,24,'start']},{t:'jbtn',x:250,y:55,act:'btn:T',lbl:'T ulazna vrata',lp:[-16,5,'end']},{t:'bell',x:430,y:140,lk:['Z'],lbl:'Z',lp:[18,30,'start']}],
   ln:[{p:[[80,140],[245,140]],n:2},{p:[[250,135],[250,62]],n:2},{p:[[255,140],[418,140]],n:2}]}},
 
 {id:'ampermetar',cat:2,title:'Merenje jačine struje',kw:'ampermetar merenje struje amper redno',vb:[500,370],
@@ -360,14 +360,14 @@ function sym(C,c,S,R){
   case'lamp':{const rem=S.removed[id];const b=R&&!rem?bri(C,c,R):0;const on=b>0.08;
     let g='';if(on){const k=Math.min(b,1.4);g=`<circle class="glow" r="${14+11*k}" opacity="${Math.min(.9,.25+.5*k)}"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8,r1=17+3*k,r2=22+6*k;g+=`<path class="ray" d="M${dec2(Math.cos(a)*r1)} ${dec2(Math.sin(a)*r1)}L${dec2(Math.cos(a)*r2)} ${dec2(Math.sin(a)*r2)}"/>`}}
     s=lead(12)+g+`<circle class="s ${on?'lit':'f'}" r="12"${rem?' style="stroke-dasharray:3 3;opacity:.55"':''}/><path class="s${on?' litx':''}"${rem?' style="opacity:.4"':''} d="M-8.5 -8.5L8.5 8.5M8.5 -8.5L-8.5 8.5"/>`;break}
-  case'sw':s=`<path class="s" d="M-30 0H-14M14 0H30"/><path class="s" d="${S.on[id]?'M-14 0L14 0':'M-14 0L9 -15'}"/>${dot(-14,0)}${dot(14,0)}`;break;
-  case'btn':{const on=S.on[id];const mx=on?0:-2.5,my=on?0:-7.5,ty=on?-14:-22;
-    s=`<path class="s" d="M-30 0H-14M14 0H30"/><path class="s" d="${on?'M-14 0L14 0':'M-14 0L9 -15'}"/><path class="s dash" d="M${mx} ${my}V${ty}"/><path class="s" d="M${mx-6} ${ty}H${mx+6}"/>${dot(-14,0)}${dot(14,0)}`;break}
-  case'chg':{const p=S.pos[id]?1:0;s=`<path class="s" d="M-30 0H-14M14 -15H30M14 15H30"/><path class="s" d="M-14 0L12 ${p?13:-13}"/>${dot(-14,0)}${dot(14,-15)}${dot(14,15)}`;break}
-  case'cross':{const p=S.pos[id]?1:0;s=`<rect class="hous" x="-22" y="-26" width="44" height="52" rx="3"/><path class="s" d="M-30 -15H-14M-30 15H-14M14 -15H30M14 15H30"/><path class="s" d="${p?'M-14 -15L12 13M-14 15L12 -13':'M-14 -15L12 -15M-14 15L12 15'}"/>${dot(-14,-15)}${dot(-14,15)}${dot(14,-15)}${dot(14,15)}`;break}
+  case'sw':s=`<path class="s" d="M-30 0H-16M16 0H30"/><rect class="s f" x="-16" y="-16" width="32" height="32"/><path class="s" d="${S.on[id]?'M-8 8L8 -8':'M-8 8L1 -12'}"/>${dot(-8,8)}${dot(8,-8)}`;break;
+  case'btn':{const on=S.on[id];
+    s=`<path class="s" d="M-30 0H-16M16 0H30"/><rect class="s f" x="-16" y="-16" width="32" height="32"/><path class="s" d="M8 -12V-6H3"/><path class="s" d="${on?'M-8 8L4 -6':'M-8 8L-1 -10'}"/>${dot(-8,8)}`;break}
+  case'chg':{const p=S.pos[id]?1:0;s=`<path class="s" d="M-30 0H-16M16 -15H30M16 15H30"/><rect class="s f" x="-16" y="-23" width="32" height="46"/><path class="s" d="M-8 0L6 ${p?13:-13}"/>${dot(-8,0)}${dot(8,-15)}${dot(8,15)}`;break}
+  case'cross':{const p=S.pos[id]?1:0;s=`<path class="s" d="M-30 -15H-20M-30 15H-20M20 -15H30M20 15H30"/><rect class="s f" x="-20" y="-25" width="40" height="50"/><path class="s" d="M-20 -15H-14M-20 15H-14M14 -15H20M14 15H20"/><path class="s" d="${p?'M-14 -15L12 13M-14 15L12 -13':'M-14 -15L12 -15M-14 15L12 15'}"/>${dot(-14,-15)}${dot(-14,15)}${dot(14,-15)}${dot(14,15)}`;break}
   case'motor':{const i=R?R.I[id]||0:0,run=Math.abs(i)>0.05;s=lead(14)+`<circle class="s f" r="14"/>`;u=`<text class="sym" y="5">M</text>`;
     if(run)u+=`<g class="spin${i<0?' rev':''}"><circle r="21" fill="none"/><g transform="scale(${i<0?-1:1},1)"><path class="s" style="stroke:var(--cur)" d="M0 -21A21 21 0 0 1 18.2 -10.5M18.2 -10.5l-.5 -6.5M18.2 -10.5l-6.3 1.6"/></g></g>`;break}
-  case'bell':{const ring=R&&Math.abs(R.I[id]||0)>0.05;s=`<path class="s" d="M-30 0H-9V5M30 0H9V5"/><g${ring?' class="ring"':''}><path class="s f" d="M-14 5H14M-12 5A12 12 0 0 1 12 5Z"/></g>`;break}
+  case'bell':{const ring=R&&Math.abs(R.I[id]||0)>0.05;s=`<path class="s" d="M-30 0H-10V-4M30 0H10V-4M-14 -4H14"/><g${ring?' class="ring"':''}><path class="s f" d="M-11 -6A11 11 0 0 1 11 -6Z"/></g>`;break}
   case'res':s=lead(15)+`<rect class="s f" x="-15" y="-6" width="30" height="12"/>`;break;
   case'rheo':s=lead(15)+`<rect class="s f" x="-15" y="-6" width="30" height="12"/><path class="s" d="M-14 12L13 -12M13 -12l-7 1.2M13 -12l-1.2 7"/>`;break;
   case'ldr':{const dk=S.dark[id];s=lead(12)+`<circle class="s" r="16" style="fill:${dk?'color-mix(in srgb,var(--ink) 22%,var(--paper))':'var(--paper)'}"/><rect class="s f" x="-11" y="-5" width="22" height="10"/>`+(dk?'':`<path class="s" style="stroke:var(--cur)" d="M-27 -27L-15 -15M-15 -15l-1 -5M-15 -15l-5 -1M-17 -32L-5 -20M-5 -20l-1 -5M-5 -20l-5 -1"/>`);break}
@@ -375,7 +375,7 @@ function sym(C,c,S,R){
   case'amm':case'volt':s=lead(13)+`<circle class="s f" r="13"/>`;u=`<text class="sym" y="5">${c.t==='amm'?'A':'V'}</text>`;break;
   case'diode':case'led':{const isL=c.t==='led',bt=S.burnt[id];const on=isL&&R&&!bt&&(R.I[id]||0)>0.001;
     s=`<path class="s" d="M-30 0H-8M8 0H30"/>`+(on?`<circle class="ledglow" r="20" opacity=".25"/>`:'')+`<g${bt?' class="dead"':''}><path class="s ${on?'ledon':'k'}" d="M-8 -9L-8 9L8 0Z"/><path class="s" d="M8 -10V10"/>`+(isL?`<path class="s"${on?' style="stroke:#ff3b3b"':''} d="M0 -12L8 -20M8 -20l-5 .8M8 -20l-.8 5M7 -7L15 -15M15 -15l-5 .8M15 -15l-.8 5"/>`:'')+`</g>`;break}
-  case'out':{const on=S.on[id];s=lead(14)+`<rect class="s ${on?'onf':'f'}" x="-14" y="-12" width="28" height="24" rx="6"/><circle class="k" cx="-5.5" cy="0" r="2.6"/><circle class="k" cx="5.5" cy="0" r="2.6"/>`;break}
+  case'out':{const on=S.on[id];s=lead(14)+`<circle class="s ${on?'onf':'f'}" r="14"/><circle class="s f" cx="-5.5" cy="0" r="2.6"/><circle class="s f" cx="5.5" cy="0" r="2.6"/>`;break}
   }
   return[s,u];
 }
@@ -390,7 +390,7 @@ function subText(C,c,S,R){const id=c.id;
   case'lamp':return S.removed[id]?['izvrnuta','rd']:c.sub?[c.sub,'sub']:null;
   case'fuse':return S.blown[id]?['pregoreo','rd']:c.sub?[c.sub,'sub']:null;
   case'led':return S.burnt[id]?['pregorela','rd']:null;
-  case'out':return S.on[id]?['aparat '+c.P+' W','ro']:['prazna','sub'];
+  case'out':return S.on[id]?[c.P+' W','ro']:['prazna','sub'];
   case'btn':return c.sublbl?[c.sublbl,'sub']:null;
   default:return c.sub?[c.sub,'sub']:null}}
 function partSVG(C,c,S,R){
@@ -422,18 +422,18 @@ function drawCircuit(C,S,R){
 function jsym(s,S,R,C){
   const L=(s.act||'').split(':')[1]?.split(',')||[];const id=L[0];let g='';
   switch(s.t){
-  case'rt':g=`<rect class="s f" x="-20" y="-13" width="40" height="26"/><text class="sym" y="5" style="font-size:14px">RT</text>`;break;
-  case'src':g=`<rect class="s f" x="-20" y="-13" width="40" height="26"/><text class="sym" y="5" style="font-size:14px">~8 V</text>`;break;
+  case'rt':{let hz='';for(let x=-17;x<=17;x+=3.4)hz+=`M${dec2(x)} -12V-5`;g=`<rect class="s f" x="-20" y="-12" width="40" height="24"/><path class="s" style="stroke-width:1.3" d="${hz}"/><path class="s" d="M-20 -5H20M-26 15L26 -15"/>`;break}
+  case'src':g=`<circle class="s f" r="13"/><path class="s" d="M-7 0q3.5 -8 7 0t7 0"/>`;break;
   case'rk':g=`<circle class="k" r="5.5"/>`;break;
   case'jsw':g=`<path class="s" d="M5 -5L15 -15L19 -11"/><circle class="s ${S.on[id]?'onf':'f'}" r="7"/>`;break;
-  case'jser':g=`<path class="s" d="M5 -5L15 -15L19 -11M11 -11L15 -7"/><circle class="s ${(S.on[L[0]]||S.on[L[1]])?'onf':'f'}" r="7"/>`;break;
+  case'jser':g=`<path class="s" d="M5 -5L15 -15L19 -11M-5 -5L-15 -15L-19 -11"/><circle class="s ${(S.on[L[0]]||S.on[L[1]])?'onf':'f'}" r="7"/>`;break;
   case'jnp':{const p=S.pos[id]?1:0;g=`<path class="s" d="M5 -5L15 -15L19 -11M-5 5L-15 15L-19 11"/><circle class="s f" r="7"/><circle class="k" cx="${p?-2.6:2.6}" cy="${p?2.6:-2.6}" r="2.4"/>`;break}
   case'jup':{const p=S.pos[id]?1:0;g=`<path class="s" d="M5 -5L15 -15L19 -11M-5 5L-15 15L-19 11M-5 -5L-15 -15L-11 -19M5 5L15 15L11 19"/><circle class="s f" r="7"/><path class="s" style="stroke-width:1.6" d="${p?'M-3 -3L3 3M3 -3L-3 3':'M-3 -2H3M-3 2H3'}"/>`;break}
-  case'jbtn':g=`<circle class="s f" r="7"/><circle class="${S.on[id]?'onf':'k'}" r="3"/>`;break;
+  case'jbtn':g=`<circle class="s f" r="8"/><circle class="s ${S.on[id]?'onf':'f'}" r="3.8"/>`;break;
   case'lamp':{let b=0;if(R)for(const k of s.lk||[]){const c=C.parts.find(x=>x.id===k);if(c&&!S.removed[k])b=Math.max(b,bri(C,c,R))}const on=b>0.08;
     g=(on?`<circle class="glow" r="${15+9*Math.min(b,1.3)}" opacity="${Math.min(.9,.3+.5*b)}"/>`:'')+`<circle class="s ${on?'lit':'f'}" r="10"/><path class="s${on?' litx':''}" d="M-7 -7L7 7M7 -7L-7 7"/>`;break}
-  case'bell':{const ring=R&&(s.lk||[]).some(k=>Math.abs(R.I[k]||0)>0.05);g=`<g${ring?' class="ring"':''}><path class="s f" d="M-14 6H14M-12 6A12 12 0 0 1 12 6Z"/></g>`;break}
-  case'out':g=`<path class="s ${S.on[id]?'onf':'f'}" d="M-11 0H11A11 11 0 0 1 -11 0Z"/><path class="s" d="M0 -8V0"/>`;break;
+  case'bell':{const ring=R&&(s.lk||[]).some(k=>Math.abs(R.I[k]||0)>0.05);g=`<path class="s" d="M-12 0H0"/><g${ring?' class="ring"':''}><path class="s f" d="M0 -12A12 12 0 0 1 0 12Z"/></g>`;break}
+  case'out':g=`<path class="s" d="M0 -8V-2M-11 10A12 12 0 0 1 11 10"${S.on[id]?' style="stroke:var(--cur);stroke-width:3"':''}/>`;break;
   }
   const cl=!!s.act;
   let o=`<g transform="translate(${s.x},${s.y})"${cl?` class="click" tabindex="0" role="button" data-act="${s.act.replace(/^(\w+)/,m=>m==='ser'?'ser':m)}" aria-label="${JNAMES[s.t]}"`:''}>${cl?'<rect class="hit" x="-24" y="-24" width="48" height="48" rx="6"/>':''}${g}</g>`;
