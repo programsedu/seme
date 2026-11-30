@@ -14,9 +14,9 @@
    COLOUR blueprint blue band, white paper and dark ink, signal yellow for current and light, red for faults
    TYPE Barlow Condensed for drawing lettering + Barlow for text
    LAYOUT laptop: list of schematics left, sheet right with notes beneath; phone: header, sheet, notes, list */
-:root{color-scheme:light dark;--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--mut:#596579;--line:#d8dfe8;--side:#f3f6fa;--blue:#12355b;--acc:#1b5fae;--ro:#9a4500;--red:#c62828;--ok:#22743a;--grid:#eef2f7;--cur:#f5a400;--light:#ffd23f;--accs:rgba(27,95,174,.13);--reds:rgba(198,40,40,.12);--ldrk:#c9ced6}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60}}
-:root[data-theme=dark]{--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60}
+:root{color-scheme:light dark;--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--mut:#596579;--line:#d8dfe8;--side:#f3f6fa;--blue:#12355b;--acc:#1b5fae;--ro:#9a4500;--red:#c62828;--ok:#22743a;--grid:#eef2f7;--cur:#f5a400;--light:#ffd23f;--accs:rgba(27,95,174,.13);--reds:rgba(198,40,40,.12);--ldrk:#c9ced6;--wl:#d62828;--wn:#1f5fd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60;--wl:#ff6b6b;--wn:#6fa8ff}}
+:root[data-theme=dark]{--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60;--wl:#ff6b6b;--wn:#6fa8ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -102,6 +102,9 @@ summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px}
 .legh{font:700 24px 'Barlow Condensed',sans-serif;margin:26px 0 12px}
 /* drawing */
 .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.wl{stroke:var(--wl);stroke-width:2.6}
+.wn{stroke:var(--wn);stroke-width:2.6}
+.dl{fill:var(--wl)}.dn{fill:var(--wn)}
 .s{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .f{fill:var(--paper)}
 .k{fill:var(--ink)}
@@ -216,7 +219,7 @@ const CIRC=[
 {id:'serijski',cat:1,title:'Serijski (luster) prekidač',kw:'serijski luster prekidac dve grupe sijalica',vb:[600,380],lv:230,lp:60,
  parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('sw','P1',180,100),P('sw','P2',180,170),P('lamp','S1',520,230,90),P('lamp','S2',320,230,90),P('lamp','S3',420,230,90)],
  wires:[[[80,210],[80,100],[150,100]],[[150,100],[150,170]],[[210,100],[520,100],[520,200]],[[210,170],[320,170],[420,170],[420,200]],[[320,170],[320,200]],[[520,260],[520,330],[420,330],[320,330],[80,330],[80,270]],[[420,260],[420,330]],[[320,260],[320,330]]],init:{on:{P1:1}},
- deco:[{r:[128,62,104,132]},{t:'serijski prekidač',x:180,y:212}],
+ deco:[{r:[128,48,104,146]},{t:'serijski prekidač',x:180,y:212}],
  desc:'Serijski prekidač ima dva prekidača u jednom kućištu i služi za luster sa dve grupe sijalica. Prekidačem P1 pališ sijalicu S1, prekidačem P2 sijalice S2 i S3, a oba zajedno pale ceo luster. Od razvodne kutije do prekidača idu tri provodnika: fazni dovod i dva izlaza.',
  q:'Koliko provodnika ide od razvodne kutije do lustera i zašto?',a:'Tri: dva fazna (po jedan za svaku grupu sijalica) i jedan zajednički nulti provodnik.',
  jp:{vb:[520,250],sym:[{t:'rt',x:60,y:150,lbl:'razvodna tabla',lp:[0,36]},{t:'rk',x:240,y:150,lbl:'RK',lp:[16,24,'start']},{t:'jser',x:240,y:55,act:'ser:P1,P2',lbl:'P1/P2',lp:[-16,5,'end']},{t:'lamp',x:430,y:150,lk:['S1','S2','S3'],lbl:'luster 3 × 60 W',lp:[0,34]}],
@@ -441,16 +444,31 @@ function partSVG(C,c,S,R){
   return g;
 }
 function grid(id,w,h){return`<defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`}
+/* faza (crveno) i nula (plavo): nula je sve što je provodnikom (i zatvorenim kontaktom) spojeno sa minusom / N izvora */
+function wireNets(C,S){
+  const par={};const k=p=>p[0]+','+p[1];const f=x=>{while(par[x]&&par[x]!==x)x=par[x]=par[par[x]]||par[x];return x};
+  const u=(a,b)=>{a=f(k(a));b=f(k(b));if(a!==b)par[a]=b};
+  for(const w of C.wires)for(let i=0;i<w.length-1;i++)u(w[i],w[i+1]);
+  for(const c of C.parts){const t=terms(c);
+    if((c.t==='sw'||c.t==='btn')&&S.on[c.id])u(t[0],t[1]);
+    if(c.t==='chg')u(t[0],t[S.pos[c.id]?2:1]);
+    if(c.t==='cross'){if(S.pos[c.id]){u(t[0],t[3]);u(t[1],t[2])}else{u(t[0],t[2]);u(t[1],t[3])}}
+    if(c.t==='amm')u(t[0],t[1]);}
+  const src=C.parts.filter(c=>c.t==='bat'||c.t==='ac').map(c=>{const t=terms(c),fl=S.flip[c.id];return{p:fl?t[1]:t[0],m:fl?t[0]:t[1]}});
+  const ns=new Set();for(const s of src){const m=f(k(s.m));if(!src.some(o=>f(k(o.p))===m))ns.add(m)}
+  return{isN:p=>ns.has(f(k(p)))};
+}
 function drawCircuit(C,S,R){
   const[w,h]=C.vb;let g=grid('g2',w,h);
   for(const d of C.deco||[]){if(d.r)g+=`<rect class="hous" x="${d.r[0]}" y="${d.r[1]}" width="${d.r[2]}" height="${d.r[3]}" rx="6"/>`;else g+=`<text class="deco" x="${d.x}" y="${d.y}" text-anchor="middle">${d.t}</text>`}
-  for(const wr of C.wires)g+=`<polyline class="w" points="${wr.map(p=>p.join(',')).join(' ')}"/>`;
+  const net=wireNets(C,S);
+  for(const wr of C.wires)g+=`<polyline class="w ${net.isN(wr[0])?'wn':'wl'}" points="${wr.map(p=>p.join(',')).join(' ')}"/>`;
   const shortc=Object.keys(R.src).some(k=>{const s=R.src[k],c=C.parts.find(x=>x.id===k);return R.V[s.p]-R.V[s.m]<0.5*c.v});
   if(flowOn)for(const s of R.segs)if(Math.abs(s.I)>THR){const[a,b]=s.I>0?[s.p,s.q]:[s.q,s.p];g+=`<line class="fl${shortc?' hot':''}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
   const deg={};const bump=p=>{const k=p[0]+','+p[1];deg[k]=(deg[k]||0)+1};
   for(const wr of C.wires)for(let i=0;i<wr.length-1;i++){bump(wr[i]);bump(wr[i+1])}
   C.parts.forEach(c=>terms(c).forEach(bump));
-  for(const k in deg)if(deg[k]>=3){const[x,y]=k.split(',');g+=`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`}
+  for(const k in deg)if(deg[k]>=3){const[x,y]=k.split(',');g+=`<circle class="${net.isN([+x,+y])?'dn':'dl'}" cx="${x}" cy="${y}" r="4.2"/>`}
   for(const c of C.parts)g+=partSVG(C,c,S,R);
   return{svg:`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Dvopolna šema: ${C.title}">${g}</svg>`,shortc};
 }
@@ -561,7 +579,8 @@ function draw(){
   let sh=v==='dvo'?sheetD:v==='jedno'?sheetJ:sheetD+sheetJ;
   $('#sheets').className='sheets'+(v==='obe'?' two':'');$('#sheets').innerHTML=sh;
   document.querySelectorAll('.views button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===v));b.disabled=!has&&b.dataset.v!=='dvo'});
-  $('#vnote').textContent=v==='dvo'?'Dvopolna šema crta svaki provodnik posebno. Izaberi „Jednopolna“ ili „Obe“ za jednopolni prikaz.':'Na jednopolnoj šemi oba provodnika jednog voda crtaju se jednom linijom, a broj kosih crtica pokazuje broj provodnika.'+(C.lv===230?' Zaštitni provodnik (PE) nije prikazan.':'');
+  const cn=C.lv===230?'Crveni provodnik je faza (L), a plavi nula (N).':'Crveni provodnik vodi od plusa (+), a plavi od minusa (−) izvora.';
+  $('#vnote').textContent=v==='dvo'?'Dvopolna šema crta svaki provodnik posebno. '+cn+' Izaberi „Jednopolna“ ili „Obe“ za jednopolni prikaz.':(v==='obe'?cn+' ':'')+'Na jednopolnoj šemi oba provodnika jednog voda crtaju se jednom linijom, a broj kosih crtica pokazuje broj provodnika.'+(C.lv===230?' Zaštitni provodnik (PE) nije prikazan.':'');
   let al=[];if(d.shortc)al.push('Kratak spoj! Struja je ogromna, a provodnici se pregrevaju.');
   C.parts.forEach(c=>{if(c.t==='fuse'&&S.blown[c.id])al.push(`Osigurač ${c.id} je pregoreo i prekinuo kolo. Klikni na njega da ga zameniš.`);if(c.t==='led'&&S.burnt[c.id])al.push(`LED ${c.id} je pregorela jer je struja bila prevelika. Klikni na nju da je zameniš.`)});
   $('#alert').textContent=al.join(' ');
