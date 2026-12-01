@@ -140,6 +140,12 @@ summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px}
 .ring{animation:ring .14s linear infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes ring{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 @media (prefers-reduced-motion:reduce){.fl,.spin,.ring{animation:none}}
+.nomenu .app{grid-template-columns:minmax(0,1fr);max-width:none}
+.nomenu aside{display:none}
+.nomenu .sheet svg{max-height:calc(100vh - 150px)}
+.nomenu main{padding-top:12px}
+.nomenu .hd h1{font-size:30px}
+#fs[hidden]{display:none}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{order:2;position:static;max-height:none;border-right:0;border-top:1px solid var(--line)}.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.brand b{font-size:24px}.tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb div:first-child{grid-column:1/-1;border-bottom:1px solid var(--ink)}.tb div:nth-child(2){border-left:0}}
 </style>
@@ -152,6 +158,8 @@ summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px}
     <ul id="sug" class="sug" hidden></ul>
   </div>
   <div class="tg">
+    <button id="menu" aria-pressed="false" title="Sakrij ili prikaži spisak šema (taster M)">Sakrij meni</button>
+    <button id="fs" title="Prikaz preko celog ekrana (taster F)">Ceo ekran</button>
     <button id="flow" aria-pressed="true">Tok struje</button>
     <button id="scr" aria-pressed="false">Ћирилица</button>
     <a href="#simboli">Simboli</a>
@@ -557,7 +565,7 @@ function applyScript(root){const tw=document.createTreeWalker(root,NodeFilter.SH
 /* ---------- aplikacija ---------- */
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('es-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('es-'+k,JSON.stringify(v))}catch(e){}}};
-let flowOn=store.get('flow',true),cyr=store.get('cyr',false),view=store.get('view','obe');
+let menuOff=store.get('nomenu',false),flowOn=store.get('flow',true),cyr=store.get('cyr',false),view=store.get('view','obe');
 let cur=null,S=null,focusAct=null,lastEv=[];
 
 function norm(s){return toLat(s).toLowerCase().replace(/đ/g,'dj').normalize('NFD').replace(/[̀-ͯ]/g,'')}
@@ -648,6 +656,15 @@ function boot(){
   main.addEventListener('keyup',e=>{if(pressed&&(e.key==='Enter'||e.key===' '))release()});
   $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(location.hash==='#'+b.dataset.go)route();else location.hash=b.dataset.go;if(innerWidth<860)scrollTo({top:0,behavior:'smooth'})});
   window.addEventListener('hashchange',route);
+  const mb=$('#menu');const setMenu=v=>{menuOff=v;store.set('nomenu',v);document.body.classList.toggle('nomenu',v);mb.setAttribute('aria-pressed',String(v));mb.textContent=v?'Prikaži meni':'Sakrij meni';if(cyr)applyScript(mb)};
+  setMenu(menuOff);mb.onclick=()=>setMenu(!menuOff);
+  const fsb=$('#fs'),de=document.documentElement;const fsOk=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+  if(!fsOk)fsb.hidden=true;
+  const toggleFs=()=>{try{const on=document.fullscreenElement||document.webkitFullscreenElement;if(on)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(r&&r.catch)r.catch(()=>{fsb.hidden=true})}}catch(e){fsb.hidden=true}};
+  fsb.onclick=toggleFs;
+  const fsLbl=()=>{fsb.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Izađi iz celog ekrana':'Ceo ekran';if(cyr)applyScript(fsb)};
+  document.addEventListener('fullscreenchange',fsLbl);document.addEventListener('webkitfullscreenchange',fsLbl);
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='m'||k==='м'){setMenu(!menuOff)}else if((k==='f'||k==='ф')&&fsOk){toggleFs()}});
   const fb=$('#flow');fb.setAttribute('aria-pressed',String(flowOn));fb.onclick=()=>{flowOn=!flowOn;store.set('flow',flowOn);fb.setAttribute('aria-pressed',String(flowOn));if(cur)draw()};
   const sb=$('#scr');sb.setAttribute('aria-pressed',String(cyr));sb.onclick=()=>{cyr=!cyr;store.set('cyr',cyr);sb.setAttribute('aria-pressed',String(cyr));applyScript(document.body)};
   const q=$('#q'),sug=$('#sug');let res=[],hi=0;
