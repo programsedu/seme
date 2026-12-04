@@ -14,9 +14,9 @@
    COLOUR blueprint blue band, white paper and dark ink, signal yellow for current and light, red for faults
    TYPE Barlow Condensed for drawing lettering + Barlow for text
    LAYOUT laptop: list of schematics left, sheet right with notes beneath; phone: header, sheet, notes, list */
-:root{color-scheme:light dark;--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--mut:#596579;--line:#d8dfe8;--side:#f3f6fa;--blue:#12355b;--acc:#1b5fae;--ro:#9a4500;--red:#c62828;--ok:#22743a;--grid:#eef2f7;--cur:#f5a400;--light:#ffd23f;--accs:rgba(27,95,174,.13);--reds:rgba(198,40,40,.12);--ldrk:#c9ced6;--wl:#d62828;--wn:#1f5fd0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60;--wl:#ff6b6b;--wn:#6fa8ff}}
-:root[data-theme=dark]{--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60;--wl:#ff6b6b;--wn:#6fa8ff}
+:root{color-scheme:light dark;--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--mut:#596579;--line:#d8dfe8;--side:#f3f6fa;--blue:#12355b;--acc:#1b5fae;--ro:#9a4500;--red:#c62828;--ok:#22743a;--grid:#eef2f7;--cur:#f5a400;--light:#ffd23f;--accs:rgba(27,95,174,.13);--reds:rgba(198,40,40,.12);--ldrk:#c9ced6;--wl:#d62828;--wn:#1f5fd0;--wk:#1a1a1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60;--wl:#ff6b6b;--wn:#6fa8ff;--wk:#d5dbe2}}
+:root[data-theme=dark]{--bg:#081524;--paper:#0d2238;--ink:#dbe8f6;--mut:#93a8bf;--line:#21405f;--side:#0a1b2d;--blue:#0b2a4a;--acc:#7cc0ff;--ro:#ffc65c;--red:#ff7070;--ok:#71d687;--grid:#12304d;--accs:rgba(124,192,255,.15);--reds:rgba(255,112,112,.16);--ldrk:#3a4c60;--wl:#ff6b6b;--wn:#6fa8ff;--wk:#d5dbe2}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -105,6 +105,11 @@ summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px}
 .wl{stroke:var(--wl);stroke-width:2.6}
 .wn{stroke:var(--wn);stroke-width:2.6}
 .dl{fill:var(--wl)}.dn{fill:var(--wn)}
+.wk{stroke:var(--wk);stroke-width:2.6}.wr{stroke:var(--wl);stroke-width:2.6}.wb{stroke:#8a4b1f;stroke-width:2.6}
+.wpe{stroke:#f2c200;stroke-width:3.2}.wpe2{stroke:#1e9a3a;stroke-width:3.2;stroke-dasharray:7 7}
+.dwk{fill:var(--wk)}.dwr{fill:var(--wl)}.dwb{fill:#8a4b1f}.dwn{fill:var(--wn)}.dwpe{fill:#1e9a3a}
+.wall{fill:none;stroke:var(--mut);stroke-width:7;stroke-linecap:square}
+.room{font:600 italic 15px 'Barlow Condensed',sans-serif;fill:var(--mut)}
 .s{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .f{fill:var(--paper)}
 .k{fill:var(--ink)}
@@ -177,11 +182,11 @@ const LOC={chg:[[-30,0],[30,-15],[30,15]],cross:[[-30,-15],[-30,15],[30,-15],[30
 const terms=c=>(LOC[c.t]||[[-30,0],[30,0]]).map(([x,y])=>{const q=rotp(x,y,c.r);return[c.x+q[0],c.y+q[1]]});
 const P=(t,id,x,y,r,o)=>Object.assign({t,id,x,y,r:r||0},o||{});
 
-const NAMES={bat:'Baterija',net:'Napojni vod (mreža 230 V)',ac:'Izvor naizmenične struje',lamp:'Sijalica',sw:'Prekidač',btn:'Taster',chg:'Naizmenični prekidač',cross:'Unakrsni prekidač',motor:'Elektromotor',bell:'Zvonce',res:'Otpornik',rheo:'Reostat',ldr:'Fotootpornik',fuse:'Osigurač',amm:'Ampermetar',volt:'Voltmetar',diode:'Dioda',led:'LED (svetleća dioda)',out:'Utičnica'};
-const SYMD={net:'Fazni (L) i nulti (N) provodnik iz razvodne table; izvor se na šemi instalacije ne crta.',bat:'Duža crta je plus (+), kraća minus (−) pol izvora.',ac:'Izvor naizmeničnog napona, npr. gradska mreža 230 V.',lamp:'Krug sa krstom: potrošač koji daje svetlost.',sw:'Kvadrat sa dva kontakta; pokretni kontakt ostaje u položaju u koji ga postaviš.',btn:'Kvadrat sa kontaktom koji je zatvoren samo dok držiš taster.',chg:'Spaja zajednički kontakt sa jednim od dva izlaza.',cross:'Ukršta ili ispravlja dva provodnika.',motor:'Pretvara električnu energiju u obrtanje.',bell:'Kupola na gredici; daje zvučni signal kada kroz njega teče struja.',res:'Pruža otpor proticanju struje; otpor se meri u omima (Ω).',rheo:'Otpornik čiji se otpor menja (strelica).',ldr:'Otpor mu se smanjuje kada je osvetljen.',fuse:'Prekida kolo kada struja postane prevelika.',amm:'Meri jačinu struje; vezuje se redno.',volt:'Meri napon; vezuje se paralelno.',diode:'Propušta struju samo u smeru trougla.',led:'Dioda koja svetli kada propušta struju.',out:'Krug sa dve rupice: priključno mesto za kućne aparate.'};
-const JNAMES={dc:'Izvor jednosmerne struje',rt:'Razvodna tabla',rk:'Razvodna kutija',src:'Izvor (zvonski transformator)',jsw:'Jednopolni prekidač',jser:'Serijski prekidač',jnp:'Naizmenični prekidač',jup:'Unakrsni prekidač',jbtn:'Taster',lamp:'Sijalično mesto',bell:'Zvonce',out:'Utičnica',line:'Vod sa brojem provodnika'};
-const JSYMD={dc:'Baterija: duža crta je plus (+), kraća minus (−).',rt:'Pravougaonik sa šrafiranim delom i kosom crtom; odatle polaze strujni krugovi.',rk:'Mesto gde se provodnici spajaju i granaju.',src:'Izvor naizmenične struje malog napona za zvonce.',jsw:'Krug sa jednom kosom crtom i jednom kvačicom.',jser:'Krug sa dve kose crte na obe strane, svaka sa kvačicom.',jnp:'Kosa crta kroz krug sa kvačicama na oba kraja.',jup:'Dve ukrštene kose crte sa kvačicama.',jbtn:'Dva kruga jedan u drugom.',lamp:'Mesto gde se postavlja svetiljka.',bell:'Kupola sa jednom nožicom.',out:'Luk sa crtom (monofazna utičnica).',line:'Broj kosih crtica pokazuje broj provodnika: // dvožilni, /// trožilni vod.'};
-const HINT={sw:'<b>prekidač</b> – uključi/isključi',btn:'<b>taster</b> – drži pritisnut',chg:'<b>naizmenični prekidač</b> – prebaci',cross:'<b>unakrsni prekidač</b> – ukrsti',lamp:'<b>sijalicu</b> – izvrni ili zavrni',bat:'<b>bateriju</b> – okreni polove',rheo:'<b>reostat</b> – promeni otpor',ldr:'<b>fotootpornik</b> – svetlo/mrak',out:'<b>utičnicu</b> – priključi aparat',fuse:'<b>pregoreli osigurač</b> – zameni ga',led:'<b>pregorelu LED</b> – zameni je'};
+const NAMES={bat:'Baterija',net:'Napojni vod (mreža 230 V)',ac:'Izvor naizmenične struje',lamp:'Sijalica',sw:'Prekidač',btn:'Taster',chg:'Naizmenični prekidač',cross:'Unakrsni prekidač',motor:'Elektromotor',bell:'Zvonce',res:'Otpornik',rheo:'Reostat',ldr:'Fotootpornik',fuse:'Osigurač',amm:'Ampermetar',volt:'Voltmetar',diode:'Dioda',led:'LED (svetleća dioda)',out:'Utičnica',out3:'Trofazna šuko utičnica'};
+const SYMD={net:'Fazni (L) i nulti (N) provodnik iz razvodne table; izvor se na šemi instalacije ne crta.',bat:'Duža crta je plus (+), kraća minus (−) pol izvora.',ac:'Izvor naizmeničnog napona, npr. gradska mreža 230 V.',lamp:'Krug sa krstom: potrošač koji daje svetlost.',sw:'Kvadrat sa dva kontakta; pokretni kontakt ostaje u položaju u koji ga postaviš.',btn:'Kvadrat sa kontaktom koji je zatvoren samo dok držiš taster.',chg:'Spaja zajednički kontakt sa jednim od dva izlaza.',cross:'Ukršta ili ispravlja dva provodnika.',motor:'Pretvara električnu energiju u obrtanje.',bell:'Kupola na gredici; daje zvučni signal kada kroz njega teče struja.',res:'Pruža otpor proticanju struje; otpor se meri u omima (Ω).',rheo:'Otpornik čiji se otpor menja (strelica).',ldr:'Otpor mu se smanjuje kada je osvetljen.',fuse:'Prekida kolo kada struja postane prevelika.',amm:'Meri jačinu struje; vezuje se redno.',volt:'Meri napon; vezuje se paralelno.',diode:'Propušta struju samo u smeru trougla.',led:'Dioda koja svetli kada propušta struju.',out:'Krug sa dve rupice: priključno mesto za kućne aparate.',out3:'Krug sa pet rupica i uzemljenjem: za štednjak i druge velike potrošače.'};
+const JNAMES={out3:'Trofazna utičnica',line5:'Vod sa N i PE provodnikom',dc:'Izvor jednosmerne struje',rt:'Razvodna tabla',rk:'Razvodna kutija',src:'Izvor (zvonski transformator)',jsw:'Jednopolni prekidač',jser:'Serijski prekidač',jnp:'Naizmenični prekidač',jup:'Unakrsni prekidač',jbtn:'Taster',lamp:'Sijalično mesto',bell:'Zvonce',out:'Utičnica',line:'Vod sa brojem provodnika'};
+const JSYMD={out3:'Luk sa crtom, kosom crticom i brojem 3.',line5:'Kose crtice su faze, crtica sa tačkom je nulti (N), a crtica sa crtom zaštitni provodnik (PE).',dc:'Baterija: duža crta je plus (+), kraća minus (−).',rt:'Pravougaonik sa šrafiranim delom i kosom crtom; odatle polaze strujni krugovi.',rk:'Mesto gde se provodnici spajaju i granaju.',src:'Izvor naizmenične struje malog napona za zvonce.',jsw:'Krug sa jednom kosom crtom i jednom kvačicom.',jser:'Krug sa dve kose crte na obe strane, svaka sa kvačicom.',jnp:'Kosa crta kroz krug sa kvačicama na oba kraja.',jup:'Dve ukrštene kose crte sa kvačicama.',jbtn:'Dva kruga jedan u drugom.',lamp:'Mesto gde se postavlja svetiljka.',bell:'Kupola sa jednom nožicom.',out:'Luk sa crtom (monofazna utičnica).',line:'Broj kosih crtica pokazuje broj provodnika: // dvožilni, /// trožilni vod.'};
+const HINT={sw:'<b>prekidač</b> – uključi/isključi',btn:'<b>taster</b> – drži pritisnut',chg:'<b>naizmenični prekidač</b> – prebaci',cross:'<b>unakrsni prekidač</b> – ukrsti',lamp:'<b>sijalicu</b> – izvrni ili zavrni',bat:'<b>bateriju</b> – okreni polove',rheo:'<b>reostat</b> – promeni otpor',ldr:'<b>fotootpornik</b> – svetlo/mrak',out:'<b>utičnicu</b> – priključi aparat',out3:'<b>trofaznu utičnicu</b> – priključi štednjak',fuse:'<b>pregoreli osigurač</b> – zameni ga',led:'<b>pregorelu LED</b> – zameni je'};
 
 const L2=(...p)=>({p,n:2});
 const NET=()=>P('net','G',40,90,270,{v:230,lbl:'mreža ~230 V',lp:[24,-40,'start']});
@@ -256,6 +261,42 @@ const CIRC=[
  q:'Da li je utičnica pod naponom kada je prekidač isključen?',a:'Jeste, jer je vezana ispred prekidača, direktno na fazni provodnik.',
  jp:{vb:[540,290],sym:[{t:'part',pid:'O',x:70,y:120},{t:'rk',x:240,y:120},{t:'jsw',x:240,y:230,r:180,act:'sw:P',lbl:'P',lp:[22,5,'start']},{t:'rk',x:340,y:120},{t:'out',x:340,y:230,act:'out:U',lbl:'U',lp:[20,8,'start']},{t:'lamp',x:470,y:120,lk:['S'],lbl:'S 60 W',lp:[0,34]}],
   ln:[L2([100,120],[235,120]),L2([240,125],[240,222]),{p:[[245,120],[335,120]],n:3},L2([340,125],[340,222]),L2([345,120],[460,120])]}},
+{id:'trofazna',cat:1,title:'Trofazna utičnica',kw:'trofazna uticnica sporet stednjak 400 v tri faze l1 l2 l3 zastitni provodnik pe uzemljenje suko',vb:[500,400],lv:230,static:true,
+ parts:[P('fuse','O1',110,70,0,{lbl:'O1–O3 (3 × 16 A)',lp:[0,-14,'middle']}),P('fuse','O2',110,95,0,{lbl:' ',lp:[0,-12,'middle']}),P('fuse','O3',110,120,0,{lbl:' ',lp:[0,-12,'middle']}),P('out3','U',320,320,0,{P:6000,lbl:'U štednjak',lp:[46,-14,'start']})],
+ wires:[[[40,70],[80,70]],[[140,70],[290,70],[290,317]],[[40,95],[80,95]],[[140,95],[305,95],[305,317]],[[40,120],[80,120]],[[140,120],[320,120],[320,317]],[[40,145],[335,145],[335,317]],[[40,170],[350,170],[350,317]]],
+ wc:['wk','wk','wr','wr','wb','wb','wn','wpe'],flowW:[0,1,2,3,4,5],init:{on:{U:1}},
+ deco:[{t:'L1',x:32,y:75,a:'end'},{t:'L2',x:32,y:100,a:'end'},{t:'L3',x:32,y:125,a:'end'},{t:'N',x:32,y:150,a:'end'},{t:'PE',x:32,y:175,a:'end'}],
+ stat:S=>{const on=S.on.U,i=on?6000/(3*230):0;return[
+  {n:'L1, L2, L3',ty:'Fazni provodnici (crni, crveni, braon)',t:on?`po ${dec(i,1)} A u svakoj fazi`:'0 A',st:on?'on':'off'},
+  {n:'N',ty:'Nulti provodnik (plavi)',t:on?'0 A (opterećenje je simetrično)':'0 A',st:'off'},
+  {n:'PE',ty:'Zaštitni provodnik (zeleno-žuti)',t:'0 A – provodi struju samo pri kvaru',st:'off'},
+  {n:'O1, O2, O3',ty:'Osigurači, po jedan za svaku fazu',t:'ispravni (16 A)',st:'on'},
+  {n:'U',ty:'Trofazna šuko utičnica',t:on?'priključen štednjak 6 kW':'ništa nije priključeno',st:on?'on':'off'}]},
+ desc:'Trofazna utičnica je namenjena velikim potrošačima u stanu: električnom štednjaku, termoakumulacionoj peći i sličnim uređajima veće snage. Do nje idu tri fazna provodnika (crni, crveni i braon), nulti provodnik (plavi) i zaštitni provodnik (zeleno-žuti). U strujnom kolu se za svaku fazu postavlja po jedan osigurač. Ove utičnice obavezno moraju imati zaštitni vod, tj. uzemljenje.',
+ q:'Zašto kroz nulti provodnik ne teče struja kada je štednjak ravnomerno opterećen na sve tri faze?',a:'Struje tri faze su vremenski pomerene jedna u odnosu na drugu, pa se u nultom provodniku poništavaju. Struja teče kroz N samo kada faze nisu jednako opterećene.',
+ jp:{vb:[460,300],sym:[{t:'part',pid:'O1',x:70,y:120,lbl:'O 3 × 16 A'},{t:'rk',x:250,y:120},{t:'out3',x:250,y:232,act:'out3:U',lbl:'U štednjak',lp:[30,8,'start']}],
+  ln:[{p:[[100,120],[245,120]],m:'LLLNP'},{p:[[250,125],[250,224]],m:'LLLNP'}]}},
+{id:'stan',cat:1,title:'Jednopolna šema stana',kw:'stan plan kuca prostorije kuhinja kupatilo soba razvodna tabla strujni krugovi bojler stednjak instalacija',vb:[640,430],static:true,planOnly:true,parts:[],wires:[],
+ init:{on:{Pk:1,Uk3:1}},
+ stat:S=>[['Kuhinja','Pk','Sk'],['Kupatilo','Pb','Sb'],['Dnevna soba','Pd','Sd'],['Spavaća soba','Ps','Ss']].map(([n,p])=>({n,ty:'Svetlo u prostoriji',t:S.on[p]?'upaljeno':'ugašeno',st:S.on[p]?'on':'off'})).concat([
+  {n:'Kuhinja',ty:'Trofazna utičnica za štednjak',t:S.on.Uk3?'štednjak uključen':'isključeno',st:S.on.Uk3?'on':'off'},
+  {n:'Kupatilo',ty:'Utičnica za bojler',t:S.on.Ub?'bojler uključen':'isključeno',st:S.on.Ub?'on':'off'}]),
+ hint:'<b>prekidač</b> – upali ili ugasi svetlo u prostoriji · <b>utičnicu</b> – uključi aparat',
+ desc:'Kada se planira instalacija, najbolje je imati crtež horizontalnog preseka stana. U njega se ucrtaju razvodna tabla (RT), sijalična mesta, prekidači i utičnice u svakoj prostoriji. Od razvodne table polaze posebni strujni krugovi, svaki sa svojim osiguračem. Potrošači koji koriste monofazni napon, a veće su snage (bojler, grejalica), dobijaju poseban osigurač, a štednjak trofaznu utičnicu.',
+ q:'Zašto bojler i štednjak imaju posebne strujne krugove sa svojim osiguračima?',a:'Zato što imaju veliku snagu. Kada bi bili na istom strujnom krugu sa ostalim potrošačima, struja bi bila prevelika, pa bi došlo do preopterećenja i pregorevanja osigurača.',
+ jp:{vb:[640,430],
+  walls:[[[40,30],[600,30],[600,400],[298,400]],[[266,400],[40,400],[40,30]],[[300,30],[300,210]],[[300,250],[300,300]],[[300,340],[300,400]],[[40,200],[200,200]],[[250,200],[300,200]],[[170,200],[170,260]],[[170,300],[170,400]],[[300,260],[600,260]]],
+  rooms:[{t:'Kuhinja',x:100,y:60},{t:'Kupatilo',x:105,y:385},{t:'Hodnik',x:235,y:225},{t:'Dnevna soba',x:470,y:60},{t:'Spavaća soba',x:470,y:385}],
+  sym:[{t:'rt',x:230,y:375,sc:1.6,lbl:'RT',lp:[44,6,'start']},
+   {t:'rk',x:222,y:175},{t:'lamp',x:150,y:110,sw:'Pk'},{t:'jsw',x:262,y:150,act:'sw:Pk'},{t:'out',x:70,y:140,r:180,act:'out:Uk'},{t:'out3',x:285,y:62,r:180,act:'out3:Uk3',lbl:'štednjak',lp:[-22,-2,'end']},
+   {t:'rk',x:145,y:280},{t:'lamp',x:100,y:240,sw:'Pb'},{t:'jsw',x:145,y:330,r:180,act:'sw:Pb'},{t:'out',x:60,y:280,r:90,act:'out:Ub',lbl:'bojler',lp:[0,34]},
+   {t:'rk',x:325,y:230},{t:'lamp',x:450,y:145,sw:'Pd'},{t:'jsw',x:360,y:230,act:'sw:Pd'},{t:'out',x:575,y:250,r:270,act:'out:Ud'},
+   {t:'rk',x:325,y:320},{t:'lamp',x:460,y:320,sw:'Ps'},{t:'jsw',x:325,y:357,r:180,act:'sw:Ps'},{t:'out',x:585,y:280,r:270,act:'out:Us'}],
+  ln:[{p:[[222,356],[222,180]],n:3},{p:[[202,356],[202,280],[150,280]],n:3},{p:[[242,356],[242,230],[320,230]],n:3},{p:[[258,356],[258,320],[320,320]],n:3},{p:[[232,356],[232,190],[285,190],[285,70]],m:'LLLNP',si:2},
+   L2([222,170],[222,110],[160,110]),L2([227,175],[262,175],[262,157]),{p:[[217,175],[70,175],[70,148]],n:3},
+   L2([145,275],[145,240],[110,240]),L2([145,285],[145,323]),{p:[[140,280],[68,280]],n:3},
+   L2([325,225],[325,145],[440,145]),L2([330,230],[353,230]),{p:[[325,235],[325,250],[567,250]],n:3},
+   L2([330,320],[450,320]),L2([325,325],[325,350]),{p:[[325,315],[325,280],[577,280]],n:3}]}},
 {id:'zvonce',cat:1,title:'Zvonce sa tasterom',kw:'zvonce zvono taster vrata signalizacija',vb:[500,370],
  parts:[P('bat','B',100,200,90,{v:4.5}),P('btn','T',260,100),P('bell','Z',400,200,90)],
  wires:[[[100,170],[100,100],[230,100]],[[290,100],[400,100],[400,170]],[[400,230],[400,300],[100,300],[100,230]]],
@@ -382,7 +423,7 @@ function solveD(C,S){const ds={};let R;for(let k=0;k<20;k++){R=solve(C,S,ds);let
   for(const c of C.parts)if((c.t==='diode'||c.t==='led')&&!S.burnt[c.id]){const vd=R.V[R.tn[c.id][0]]-R.V[R.tn[c.id][1]];const vf=c.t==='led'?2:0.7;
     if(!ds[c.id]&&vd>vf+1e-6){ds[c.id]=1;ch=true}else if(ds[c.id]&&(R.I[c.id]||0)<-1e-9){ds[c.id]=0;ch=true}}
   if(!ch)break}return R}
-function simulate(C,S){let R,ev=[];for(let k=0;k<6;k++){R=solveD(C,S);let ch=false;
+function simulate(C,S){if(C.static)return{I:{},V:[],tn:{},segs:[],src:{},ev:[]};let R,ev=[];for(let k=0;k<6;k++){R=solveD(C,S);let ch=false;
   for(const c of C.parts){const i=Math.abs(R.I[c.id]||0);
     if(c.t==='fuse'&&!S.blown[c.id]&&i>(c.max||2)){S.blown[c.id]=1;ch=true;ev.push('fuse')}
     if(c.t==='led'&&!S.burnt[c.id]&&i>0.06){S.burnt[c.id]=1;ch=true;ev.push('led')}}
@@ -424,12 +465,13 @@ function sym(C,c,S,R){
   case'amm':case'volt':s=lead(13)+`<circle class="s f" r="13"/>`;u=`<text class="sym" y="5">${c.t==='amm'?'A':'V'}</text>`;break;
   case'diode':case'led':{const isL=c.t==='led',bt=S.burnt[id];const on=isL&&R&&!bt&&(R.I[id]||0)>0.001;
     s=`<path class="s" d="M-30 0H-8M8 0H30"/>`+(on?`<circle class="ledglow" r="20" opacity=".25"/>`:'')+`<g${bt?' class="dead"':''}><path class="s ${on?'ledon':'k'}" d="M-8 -9L-8 9L8 0Z"/><path class="s" d="M8 -10V10"/>`+(isL?`<path class="s"${on?' style="stroke:#ff3b3b"':''} d="M0 -12L8 -20M8 -20l-5 .8M8 -20l-.8 5M7 -7L15 -15M15 -15l-5 .8M15 -15l-.8 5"/>`:'')+`</g>`;break}
+  case'out3':{const on=S.on[id];s='';u=`<circle class="s ${on?'onf':'f'}" r="36"/>${[-30,-15,0,15,30].map(x=>`<circle class="s f" cx="${x}" cy="0" r="3.2"/>`).join('')}<path class="s" d="M0 36V48M-12 48H12M-8 53H8M-4 58H4"/>`;break}
   case'out':{const on=S.on[id];s=lead(14)+`<circle class="s ${on?'onf':'f'}" r="14"/><circle class="s f" cx="-5.5" cy="0" r="2.6"/><circle class="s f" cx="5.5" cy="0" r="2.6"/>`;break}
   }
   return[s,u];
 }
 const dec2=x=>Math.round(x*10)/10;
-const CLICK={sw:1,btn:1,chg:1,cross:1,lamp:1,bat:1,rheo:1,ldr:1,out:1};
+const CLICK={sw:1,btn:1,chg:1,cross:1,lamp:1,bat:1,rheo:1,ldr:1,out:1,out3:1};
 function subText(C,c,S,R){const id=c.id;
   switch(c.t){case'net':return null;case'bat':case'ac':return[(c.t!=='bat'?'~':'')+dec(c.v,c.v%1?1:0)+' V','sub'];
   case'amm':return[fI(Math.abs(R.I[id]||0)),'ro'];
@@ -440,12 +482,13 @@ function subText(C,c,S,R){const id=c.id;
   case'fuse':return S.blown[id]?['pregoreo','rd']:c.sub?[c.sub,'sub']:null;
   case'led':return S.burnt[id]?['pregorela','rd']:null;
   case'out':return S.on[id]?[c.P+' W','ro']:['prazna','sub'];
+  case'out3':return S.on[id]?[c.P/1000+' kW, uključen','ro']:['isključen','sub'];
   case'btn':return c.sublbl?[c.sublbl,'sub']:null;
   default:return c.sub?[c.sub,'sub']:null}}
 function partSVG(C,c,S,R){
   const[s,u]=sym(C,c,S,R);const big=c.t==='chg'||c.t==='cross';
   const cl=CLICK[c.t]||(c.t==='fuse'&&S.blown[c.id])||(c.t==='led'&&S.burnt[c.id]);
-  const hit=big?'x="-26" y="-30" width="52" height="60"':'x="-27" y="-24" width="54" height="48"';
+  const hit=c.t==='out3'?'x="-40" y="-40" width="80" height="80"':big?'x="-26" y="-30" width="52" height="60"':'x="-27" y="-24" width="54" height="48"';
   let g=`<g transform="translate(${c.x},${c.y})"${cl?` class="click" tabindex="0" role="button" data-act="${c.t}:${c.id}" aria-label="${NAMES[c.t]} ${c.lbl||c.id}"`:''}><g transform="rotate(${c.r})"><rect class="hit" ${hit} rx="6"/>${s}</g>${u}</g>`;
   const vert=c.r%180!==0;const lp=c.lp||(vert?[26,-1,'start']:[0,big?-34:-27,'middle']);
   const lx=c.x+lp[0],ly=c.y+lp[1];g+=`<text class="lbl" x="${lx}" y="${ly}" text-anchor="${lp[2]}">${c.lbl||c.id}</text>`;
@@ -469,22 +512,24 @@ function wireNets(C,S){
 }
 function drawCircuit(C,S,R){
   const[w,h]=C.vb;let g=grid('g2',w,h);
-  for(const d of C.deco||[]){if(d.r)g+=`<rect class="hous" x="${d.r[0]}" y="${d.r[1]}" width="${d.r[2]}" height="${d.r[3]}" rx="6"/>`;else g+=`<text class="deco" x="${d.x}" y="${d.y}" text-anchor="middle">${d.t}</text>`}
-  const net=wireNets(C,S);
-  for(const wr of C.wires)g+=`<polyline class="w ${net.isN(wr[0])?'wn':'wl'}" points="${wr.map(p=>p.join(',')).join(' ')}"/>`;
+  for(const d of C.deco||[]){if(d.r)g+=`<rect class="hous" x="${d.r[0]}" y="${d.r[1]}" width="${d.r[2]}" height="${d.r[3]}" rx="6"/>`;else g+=`<text class="${d.a?'lbl':'deco'}" x="${d.x}" y="${d.y}" text-anchor="${d.a||'middle'}">${d.t}</text>`}
+  const net=C.static?null:wireNets(C,S);const pcl={};
+  C.wires.forEach((wr,i)=>{const cl=C.static?C.wc[i]:(net.isN(wr[0])?'wn':'wl');const pts=wr.map(p=>p.join(',')).join(' ');wr.forEach(p=>pcl[p[0]+','+p[1]]=cl);
+    g+=`<polyline class="w ${cl}" points="${pts}"/>`+(cl==='wpe'?`<polyline class="w wpe2" points="${pts}"/>`:'')});
+  if(C.static&&flowOn&&C.flowW&&C.parts.some(c=>c.t==='out3'&&S.on[c.id]))for(const i of C.flowW){const wr=C.wires[i];for(let j=0;j<wr.length-1;j++)g+=`<line class="fl" x1="${wr[j][0]}" y1="${wr[j][1]}" x2="${wr[j+1][0]}" y2="${wr[j+1][1]}"/>`}
   const shortc=Object.keys(R.src).some(k=>{const s=R.src[k],c=C.parts.find(x=>x.id===k);return R.V[s.p]-R.V[s.m]<0.5*c.v});
   if(flowOn)for(const s of R.segs)if(Math.abs(s.I)>THR){const[a,b]=s.I>0?[s.p,s.q]:[s.q,s.p];g+=`<line class="fl${shortc?' hot':''}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
   const deg={};const bump=p=>{const k=p[0]+','+p[1];deg[k]=(deg[k]||0)+1};
   for(const wr of C.wires)for(let i=0;i<wr.length-1;i++){bump(wr[i]);bump(wr[i+1])}
   C.parts.forEach(c=>terms(c).forEach(bump));
-  for(const k in deg)if(deg[k]>=3){const[x,y]=k.split(',');g+=`<circle class="${net.isN([+x,+y])?'dn':'dl'}" cx="${x}" cy="${y}" r="4.2"/>`}
+  for(const k in deg)if(deg[k]>=3){const[x,y]=k.split(',');g+=`<circle class="${C.static?'d'+pcl[k]:net.isN([+x,+y])?'dn':'dl'}" cx="${x}" cy="${y}" r="4.2"/>`}
   for(const c of C.parts)g+=partSVG(C,c,S,R);
   return{svg:`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Dvopolna šema: ${C.title}">${g}</svg>`,shortc};
 }
 
 /* ---------- crtanje jednopolnih šema ---------- */
 function jsym(s,S,R,C){
-  if(s.t==='part'){const c=C.parts.find(x=>x.id===s.pid);return partSVG(C,Object.assign({},c,{x:s.x,y:s.y,r:s.r||0,lp:s.lp}),S,R)}
+  if(s.t==='part'){const c=C.parts.find(x=>x.id===s.pid);return partSVG(C,Object.assign({},c,{x:s.x,y:s.y,r:s.r||0,lp:s.lp},s.lbl?{lbl:s.lbl}:{}),S,R)}
   if(s.t==='dc'||s.t==='endp'){const c=C.parts?C.parts.find(x=>x.id===s.pid):null;let g='',u='';
     if(s.t==='dc'){const fl=c&&S.flip[c.id];g=`<path class="s" d="M5 0H14"/><g transform="scale(${fl?-1:1},1)"><path class="s" d="M-4 -15V15"/><path class="s" style="stroke-width:6;stroke-linecap:butt" d="M5 -8V8"/></g>`;u=`<text class="pm" x="${fl?14:-14}" y="-14">+</text><text class="pm" x="${fl?-14:14}" y="-14">−</text>`}
     else{const i=c&&R?R.I[c.id]||0:0,run=c&&c.t==='motor'&&Math.abs(i)>.05;g=`<circle class="s f" r="14"/>`;u=`<text class="sym" y="5">${c?({motor:'M',amm:'A',volt:'V'})[c.t]:'M'}</text>`+(run?`<g class="spin${i<0?' rev':''}"><circle r="21" fill="none"/><g transform="scale(${i<0?-1:1},1)"><path class="s" style="stroke:var(--cur)" d="M0 -21A21 21 0 0 1 18.2 -10.5M18.2 -10.5l-.5 -6.5M18.2 -10.5l-6.3 1.6"/></g></g>`:'')}
@@ -502,32 +547,37 @@ function jsym(s,S,R,C){
   case'jnp':{const p=S.pos[id]?1:0;g=`<path class="s" d="M5 -5L15 -15L19 -11M-5 5L-15 15L-19 11"/><circle class="s f" r="7"/><circle class="k" cx="${p?-2.6:2.6}" cy="${p?2.6:-2.6}" r="2.4"/>`;break}
   case'jup':{const p=S.pos[id]?1:0;g=`<path class="s" d="M5 -5L15 -15L19 -11M-5 5L-15 15L-19 11M-5 -5L-15 -15L-11 -19M5 5L15 15L11 19"/><circle class="s f" r="7"/><path class="s" style="stroke-width:1.6" d="${p?'M-3 -3L3 3M3 -3L-3 3':'M-3 -2H3M-3 2H3'}"/>`;break}
   case'jbtn':g=`<circle class="s f" r="8"/><circle class="s ${S.on[id]?'onf':'f'}" r="3.8"/>`;break;
-  case'lamp':{let b=0;if(R)for(const k of s.lk||[]){const c=C.parts.find(x=>x.id===k);if(c&&!S.removed[k])b=Math.max(b,bri(C,c,R))}const on=b>0.08;
+  case'lamp':{let b=s.sw?(S.on[s.sw]?1:0):0;if(R&&!s.sw)for(const k of s.lk||[]){const c=C.parts.find(x=>x.id===k);if(c&&!S.removed[k])b=Math.max(b,bri(C,c,R))}const on=b>0.08;
     g=(on?`<circle class="glow" r="${15+9*Math.min(b,1.3)}" opacity="${Math.min(.9,.3+.5*b)}"/>`:'')+`<circle class="s ${on?'lit':'f'}" r="10"/><path class="s${on?' litx':''}" d="M-7 -7L7 7M7 -7L-7 7"/>`;break}
   case'bell':{const ring=R&&(s.lk||[]).some(k=>Math.abs(R.I[k]||0)>0.05);g=`<path class="s" d="M-12 0H0"/><g${ring?' class="ring"':''}><path class="s f" d="M0 -12A12 12 0 0 1 0 12Z"/></g>`;break}
   case'out':g=`<path class="s" d="M0 -8V-2M-11 10A12 12 0 0 1 11 10"${S.on[id]?' style="stroke:var(--cur);stroke-width:3"':''}/>`;break;
+  case'out3':g=`<path class="s" d="M0 -8V-2M-11 10A12 12 0 0 1 11 10M-5 -2L5 -8"${S.on[id]?' style="stroke:var(--cur);stroke-width:3"':''}/><text class="sym" x="12" y="-4" style="font-size:12px;text-anchor:start">3</text>`;break;
   }
   const cl=!!s.act;
   if(s.r)g=`<g transform="rotate(${s.r})">${g}</g>`;
+  if(s.sc)g=`<g transform="scale(${s.sc})">${g}</g>`;
   let o=`<g transform="translate(${s.x},${s.y})"${cl?` class="click" tabindex="0" role="button" data-act="${s.act.replace(/^(\w+)/,m=>m==='ser'?'ser':m)}" aria-label="${JNAMES[s.t]}"`:''}>${cl?'<rect class="hit" x="-24" y="-24" width="48" height="48" rx="6"/>':''}${g}</g>`;
   if(s.lbl){const lp=s.lp||[0,28,'middle'];o+=`<text class="lbl" x="${s.x+lp[0]}" y="${s.y+lp[1]}" text-anchor="${lp[2]||'middle'}">${s.lbl}</text>`;
-    let st='';if(s.t==='jnp')st='položaj '+((S.pos[id]?1:0)+1);else if(s.t==='jup')st=S.pos[id]?'ukršten':'ravan';else if(s.t==='jser')st=`${S.on[L[0]]?'uklj.':'isklj.'} / ${S.on[L[1]]?'uklj.':'isklj.'}`;else if(s.t==='jsw')st=S.on[id]?'uključen':'isključen';else if(s.t==='jbtn')st=S.on[id]?'pritisnut':'';else if(s.t==='out')st=S.on[id]?'aparat uključen':'';
+    let st='';if(s.t==='jnp')st='položaj '+((S.pos[id]?1:0)+1);else if(s.t==='jup')st=S.pos[id]?'ukršten':'ravan';else if(s.t==='jser')st=`${S.on[L[0]]?'uklj.':'isklj.'} / ${S.on[L[1]]?'uklj.':'isklj.'}`;else if(s.t==='jsw')st=S.on[id]?'uključen':'isključen';else if(s.t==='jbtn')st=S.on[id]?'pritisnut':'';else if(s.t==='out'||s.t==='out3')st=S.on[id]?(s.t==='out3'?'štednjak uključen':'aparat uključen'):'';
     if(st)o+=`<text class="ro" x="${s.x+lp[0]}" y="${s.y+lp[1]+16}" text-anchor="${lp[2]||'middle'}">${st}</text>`}
   return o;
 }
 function jline(l){
   const p=l.p;let o=`<polyline class="w" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
-  let bi=0,bl=0;for(let i=0;i<p.length-1;i++){const d=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);if(d>bl){bl=d;bi=i}}
+  let bi=0,bl=0;for(let i=0;i<p.length-1;i++){const d=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);if(l.si!=null?i===l.si:d>bl){bl=d;bi=i}}
   const a=p[bi],b=p[bi+1],dx=(b[0]-a[0])/bl,dy=(b[1]-a[1])/bl,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,nx=-dy,ny=dx;
   const vx=nx*7+dx*4,vy=ny*7+dy*4;
-  for(let i=0;i<l.n;i++){const off=(i-(l.n-1)/2)*6,cx=mx+dx*off,cy=my+dy*off;o+=`<path class="s" d="M${dec2(cx-vx)} ${dec2(cy-vy)}L${dec2(cx+vx)} ${dec2(cy+vy)}"/>`}
+  const m=l.m||'L'.repeat(l.n);const sp=m.length>3?7:6;
+  for(let i=0;i<m.length;i++){const off=(i-(m.length-1)/2)*sp,cx=mx+dx*off,cy=my+dy*off,ex=cx+vx,ey=cy+vy;o+=`<path class="s" d="M${dec2(cx-vx)} ${dec2(cy-vy)}L${dec2(ex)} ${dec2(ey)}"/>`;
+    if(m[i]==='N')o+=`<circle class="k" cx="${dec2(ex)}" cy="${dec2(ey)}" r="2.4"/>`;
+    if(m[i]==='P'){const ux=vx/Math.hypot(vx,vy),uy=vy/Math.hypot(vx,vy);o+=`<path class="s" d="M${dec2(ex-uy*4)} ${dec2(ey+ux*4)}L${dec2(ex+uy*4)} ${dec2(ey-ux*4)}"/>`}}
   return o;
 }
-function drawJP(C,S,R){const J=C.jp,[w,h]=J.vb;let g=grid('g1',w,h);J.ln.forEach(l=>g+=jline(l));J.sym.forEach(s=>g+=jsym(s,S,R,C));
+function drawJP(C,S,R){const J=C.jp,[w,h]=J.vb;let g=grid('g1',w,h);(J.walls||[]).forEach(wl=>g+=`<polyline class="wall" points="${wl.map(q=>q.join(',')).join(' ')}"/>`);(J.rooms||[]).forEach(r=>g+=`<text class="room" x="${r.x}" y="${r.y}" text-anchor="middle">${r.t}</text>`);J.ln.forEach(l=>g+=jline(l));J.sym.forEach(s=>g+=jsym(s,S,R,C));
   return`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Jednopolna šema: ${C.title}">${g}</svg>`}
 
 /* ---------- stanje i tekstovi ---------- */
-function status(C,S,R){const rows=[];
+function status(C,S,R){if(C.stat)return C.stat(S);const rows=[];
   for(const c of C.parts){const id=c.id,i=Math.abs(R.I[id]||0);let t='',st='';
     switch(c.t){
     case'bat':case'ac':case'net':{const s=R.src[id],vt=R.V[s.p]-R.V[s.m];t=`${fV(vt)} · ${fI(Math.abs(R.I[id]||0))}`;if(vt<0.5*c.v){t='kratak spoj! '+t;st='bad'}break}
@@ -549,8 +599,8 @@ function status(C,S,R){const rows=[];
     case'res':t=c.R+' Ω';break;}
     rows.push({n:c.lbl&&c.lbl!==c.id?c.lbl:id,ty:NAMES[c.t],t,st})}
   return rows}
-function miniSVG(C,t){const c=P(t,'x',0,0,0,{R:10,v:4.5,P:1000});const S=mkState({});const[s,u]=sym(C||{},c,S,null);return`<svg class="mini" viewBox="-38 -32 76 64" aria-hidden="true">${s}${u}</svg>`}
-function miniJ(t){if(t==='line')return`<svg class="mini" viewBox="-38 -32 76 64" aria-hidden="true">${jline({p:[[-32,0],[32,0]],n:3})}</svg>`;
+function miniSVG(C,t){const c=P(t,'x',0,0,0,{R:10,v:4.5,P:1000});const S=mkState({});const[s,u]=sym(C||{},c,S,null);return`<svg class="mini" viewBox="${t==='out3'?'-44 -44 88 108':'-38 -32 76 64'}" aria-hidden="true">${s}${u}</svg>`}
+function miniJ(t){if(t==='line5')return`<svg class="mini" viewBox="-38 -32 76 64" aria-hidden="true">${jline({p:[[-32,0],[32,0]],m:'LLLNP'})}</svg>`;if(t==='line')return`<svg class="mini" viewBox="-38 -32 76 64" aria-hidden="true">${jline({p:[[-32,0],[32,0]],n:3})}</svg>`;
   const S=mkState({});return`<svg class="mini" viewBox="-30 -26 60 52" aria-hidden="true">${jsym({t,x:0,y:0},S,null,{parts:[]})}</svg>`}
 
 /* ---------- ćirilica ---------- */
@@ -581,16 +631,17 @@ function renderList(){let h='';CATS.forEach((cat,i)=>{h+=`<h3>${cat}</h3>`;CIRC.
 
 function draw(){
   const C=cur;const R=simulate(C,S);if(R.ev.length)lastEv=R.ev;
-  const has=!!C.jp;const v=has?view:'dvo';
-  const d=drawCircuit(C,S,R);
+  const has=!!C.jp;const v=C.planOnly?'jedno':has?view:'dvo';
+  const d=C.planOnly?{svg:'',shortc:false}:drawCircuit(C,S,R);
   const tb=(kind)=>`<div class="tb"><div><small>Naziv šeme</small>${C.title}</div><div><small>Vrsta</small>${kind}</div><div><small>Predmet</small>Tehnika i tehnologija</div></div>`;
   const sheetD=`<figure class="sheet${d.shortc?' bad':''}" style="margin:0"><div class="inner"><div class="scroll">${d.svg}</div>${tb('Dvopolna šema')}</div></figure>`;
   const sheetJ=has?`<figure class="sheet" style="margin:0"><div class="inner"><div class="scroll">${drawJP(C,S,R)}</div>${tb('Jednopolna šema')}</div></figure>`:'';
   let sh=v==='dvo'?sheetD:v==='jedno'?sheetJ:sheetD+sheetJ;
   $('#sheets').className='sheets'+(v==='obe'?' two':'');$('#sheets').innerHTML=sh;
-  document.querySelectorAll('.views button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===v));b.disabled=!has&&b.dataset.v!=='dvo'});
+  document.querySelectorAll('.views button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===v));b.disabled=C.planOnly?b.dataset.v!=='jedno':!has&&b.dataset.v!=='dvo'});
+  if(C.planOnly){$('#vnote').textContent='Plan stana se crta samo kao jednopolna šema (kao u udžbeniku, sl. 4.4.6). Svaki vod je jedna linija, a kose crtice pokazuju broj provodnika: /// je vod sa faznim, nultim i zaštitnim provodnikom.';}else{
   const cn=C.lv===230?'Crveni provodnik je faza (L), a plavi nula (N).':'Crveni provodnik vodi od plusa (+), a plavi od minusa (−) izvora.';
-  $('#vnote').textContent=v==='dvo'?'Dvopolna šema crta svaki provodnik posebno. '+cn+' Izaberi „Jednopolna“ ili „Obe“ za jednopolni prikaz.':(v==='obe'?cn+' ':'')+'Na jednopolnoj šemi oba provodnika jednog voda crtaju se jednom linijom, a broj kosih crtica pokazuje broj provodnika.'+(C.lv===230?' Zaštitni provodnik (PE) nije prikazan.':'');
+  $('#vnote').textContent=v==='dvo'?'Dvopolna šema crta svaki provodnik posebno. '+cn+' Izaberi „Jednopolna“ ili „Obe“ za jednopolni prikaz.':(v==='obe'?cn+' ':'')+'Na jednopolnoj šemi oba provodnika jednog voda crtaju se jednom linijom, a broj kosih crtica pokazuje broj provodnika.'+(C.lv===230&&C.id!=='trofazna'?' Zaštitni provodnik (PE) nije prikazan.':'');}
   let al=[];if(d.shortc)al.push('Kratak spoj! Struja je ogromna, a provodnici se pregrevaju.');
   C.parts.forEach(c=>{if(c.t==='fuse'&&S.blown[c.id])al.push(`Osigurač ${c.id} je pregoreo i prekinuo kolo. Klikni na njega da ga zameniš.`);if(c.t==='led'&&S.burnt[c.id])al.push(`LED ${c.id} je pregorela jer je struja bila prevelika. Klikni na nju da je zameniš.`)});
   $('#alert').textContent=al.join(' ');
@@ -601,8 +652,8 @@ function draw(){
 function openCircuit(C){
   cur=C;S=mkState(C);lastEv=[];
   const types=[...new Set(C.parts.map(p=>p.t))];
-  const hints=[...new Set(C.parts.map(p=>p.t).filter(t=>HINT[t]&&!['fuse','led'].includes(t)).concat(C.parts.some(p=>p.t==='fuse')?['fuse']:[]).concat(C.parts.some(p=>p.t==='led')?['led']:[]))].map(t=>HINT[t]);
-  const jt=C.jp?[...new Set(C.jp.sym.map(s=>s.t).filter(t=>t!=='part'&&t!=='endp'))].concat('line'):[];
+  const hints=C.hint?[C.hint]:[...new Set(C.parts.map(p=>p.t).filter(t=>HINT[t]&&!['fuse','led'].includes(t)).concat(C.parts.some(p=>p.t==='fuse')?['fuse']:[]).concat(C.parts.some(p=>p.t==='led')?['led']:[]))].map(t=>HINT[t]);
+  const jt=C.jp?[...new Set(C.jp.sym.map(s=>s.t).filter(t=>t!=='part'&&t!=='endp'))].concat(C.jp.ln.some(l=>l.m)?['line','line5']:['line']):[];
   $('#main').innerHTML=`
   <div class="hd"><p>${CATS[C.cat]}</p><h1>${C.title}</h1>
     <div class="views" role="group" aria-label="Vrsta šeme"><button data-v="dvo">Dvopolna</button><button data-v="jedno">Jednopolna</button><button data-v="obe">Obe</button></div></div>
@@ -613,15 +664,15 @@ function openCircuit(C){
   <div class="info">
     <div><div class="card"><h2>Kako radi</h2><p>${C.desc}</p>
       <p class="q">Pitanje: ${C.q}</p><details><summary>Prikaži odgovor</summary><p>${C.a}</p></details></div>
-      <div class="card"><h2>Elementi na šemi</h2><div class="els">${types.map(t=>`<div class="el">${miniSVG(C,t)}<span>${NAMES[t]}</span></div>`).join('')}</div>
-      ${jt.length?`<h2 style="margin-top:16px">Na jednopolnoj šemi</h2><div class="els">${jt.map(t=>`<div class="el">${miniJ(t)}<span>${JNAMES[t]}</span></div>`).join('')}</div>`:''}</div></div>
-    <div class="card"><h2>Stanje u kolu</h2><ul class="st" id="st"></ul><p class="note">Vrednosti su izračunate za idealne elemente (baterija 4,5 V, sijalice 4,5 V / 0,3 A; u instalacijama 230 V / 60 W).</p></div>
+      <div class="card">${types.length?`<h2>Elementi na šemi</h2>`:''}<div class="els">${types.map(t=>`<div class="el">${miniSVG(C,t)}<span>${NAMES[t]}</span></div>`).join('')}</div>
+      ${jt.length?`<h2 style="margin-top:${types.length?16:0}px">Na jednopolnoj šemi</h2><div class="els">${jt.map(t=>`<div class="el">${miniJ(t)}<span>${JNAMES[t]}</span></div>`).join('')}</div>`:''}</div></div>
+    <div class="card"><h2>Stanje u kolu</h2><ul class="st" id="st"></ul><p class="note">Vrednosti su izračunate za idealne elemente (baterija 4,5 V, sijalice 4,5 V / 0,3 A; u instalacijama 230 V / 60 W; trofazni štednjak 6 kW).</p></div>
   </div>`;
   renderList();draw();
 }
 function openLegend(){
   cur=null;renderList();
-  const uses=t=>CIRC.filter(C=>C.parts.some(p=>p.t===t));const jus=t=>CIRC.filter(C=>C.jp&&(t==='line'||C.jp.sym.some(s=>s.t===t)));
+  const uses=t=>CIRC.filter(C=>C.parts.some(p=>p.t===t));const jus=t=>CIRC.filter(C=>C.jp&&(t==='line'||(t==='line5'?C.jp.ln.some(l=>l.m):C.jp.sym.some(s=>s.t===t))));
   const card=(svg,name,d,list)=>`<div class="lg">${svg}<div><b>${name}</b><p>${d}</p>${list.map(C=>`<a href="#${C.id}">${C.title}</a>`).join('')}</div></div>`;
   $('#main').innerHTML=`<div class="hd"><p>Pregled</p><h1>Simboli na električnim šemama</h1></div>
   <p style="max-width:70ch;margin:0">Dvopolna šema prikazuje svaki provodnik posebno i pokazuje kako teče struja. Jednopolna šema prikazuje raspored elemenata instalacije u prostoriji, a sve provodnike jednog voda crta jednom linijom.</p>
@@ -633,7 +684,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='simb
 
 function act(a){const[t,ids]=a.split(':');const L=ids.split(','),id=L[0];
   switch(t){
-  case'sw':case'out':S.on[id]=!S.on[id];break;
+  case'sw':case'out':case'out3':S.on[id]=!S.on[id];break;
   case'ser':{const c=(S.on[L[0]]?1:0)+(S.on[L[1]]?2:0),n=(c+1)%4;S.on[L[0]]=!!(n&1);S.on[L[1]]=!!(n&2);break}
   case'chg':case'cross':S.pos[id]=S.pos[id]?0:1;break;
   case'lamp':S.removed[id]=!S.removed[id];break;
