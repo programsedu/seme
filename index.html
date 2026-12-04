@@ -177,12 +177,14 @@ const LOC={chg:[[-30,0],[30,-15],[30,15]],cross:[[-30,-15],[-30,15],[30,-15],[30
 const terms=c=>(LOC[c.t]||[[-30,0],[30,0]]).map(([x,y])=>{const q=rotp(x,y,c.r);return[c.x+q[0],c.y+q[1]]});
 const P=(t,id,x,y,r,o)=>Object.assign({t,id,x,y,r:r||0},o||{});
 
-const NAMES={bat:'Baterija',ac:'Izvor naizmenične struje',lamp:'Sijalica',sw:'Prekidač',btn:'Taster',chg:'Naizmenični prekidač',cross:'Unakrsni prekidač',motor:'Elektromotor',bell:'Zvonce',res:'Otpornik',rheo:'Reostat',ldr:'Fotootpornik',fuse:'Osigurač',amm:'Ampermetar',volt:'Voltmetar',diode:'Dioda',led:'LED (svetleća dioda)',out:'Utičnica'};
-const SYMD={bat:'Duža crta je plus (+), kraća minus (−) pol izvora.',ac:'Izvor naizmeničnog napona, npr. gradska mreža 230 V.',lamp:'Krug sa krstom: potrošač koji daje svetlost.',sw:'Kvadrat sa dva kontakta; pokretni kontakt ostaje u položaju u koji ga postaviš.',btn:'Kvadrat sa kontaktom koji je zatvoren samo dok držiš taster.',chg:'Spaja zajednički kontakt sa jednim od dva izlaza.',cross:'Ukršta ili ispravlja dva provodnika.',motor:'Pretvara električnu energiju u obrtanje.',bell:'Kupola na gredici; daje zvučni signal kada kroz njega teče struja.',res:'Pruža otpor proticanju struje; otpor se meri u omima (Ω).',rheo:'Otpornik čiji se otpor menja (strelica).',ldr:'Otpor mu se smanjuje kada je osvetljen.',fuse:'Prekida kolo kada struja postane prevelika.',amm:'Meri jačinu struje; vezuje se redno.',volt:'Meri napon; vezuje se paralelno.',diode:'Propušta struju samo u smeru trougla.',led:'Dioda koja svetli kada propušta struju.',out:'Krug sa dve rupice: priključno mesto za kućne aparate.'};
+const NAMES={bat:'Baterija',net:'Napojni vod (mreža 230 V)',ac:'Izvor naizmenične struje',lamp:'Sijalica',sw:'Prekidač',btn:'Taster',chg:'Naizmenični prekidač',cross:'Unakrsni prekidač',motor:'Elektromotor',bell:'Zvonce',res:'Otpornik',rheo:'Reostat',ldr:'Fotootpornik',fuse:'Osigurač',amm:'Ampermetar',volt:'Voltmetar',diode:'Dioda',led:'LED (svetleća dioda)',out:'Utičnica'};
+const SYMD={net:'Fazni (L) i nulti (N) provodnik iz razvodne table; izvor se na šemi instalacije ne crta.',bat:'Duža crta je plus (+), kraća minus (−) pol izvora.',ac:'Izvor naizmeničnog napona, npr. gradska mreža 230 V.',lamp:'Krug sa krstom: potrošač koji daje svetlost.',sw:'Kvadrat sa dva kontakta; pokretni kontakt ostaje u položaju u koji ga postaviš.',btn:'Kvadrat sa kontaktom koji je zatvoren samo dok držiš taster.',chg:'Spaja zajednički kontakt sa jednim od dva izlaza.',cross:'Ukršta ili ispravlja dva provodnika.',motor:'Pretvara električnu energiju u obrtanje.',bell:'Kupola na gredici; daje zvučni signal kada kroz njega teče struja.',res:'Pruža otpor proticanju struje; otpor se meri u omima (Ω).',rheo:'Otpornik čiji se otpor menja (strelica).',ldr:'Otpor mu se smanjuje kada je osvetljen.',fuse:'Prekida kolo kada struja postane prevelika.',amm:'Meri jačinu struje; vezuje se redno.',volt:'Meri napon; vezuje se paralelno.',diode:'Propušta struju samo u smeru trougla.',led:'Dioda koja svetli kada propušta struju.',out:'Krug sa dve rupice: priključno mesto za kućne aparate.'};
 const JNAMES={dc:'Izvor jednosmerne struje',rt:'Razvodna tabla',rk:'Razvodna kutija',src:'Izvor (zvonski transformator)',jsw:'Jednopolni prekidač',jser:'Serijski prekidač',jnp:'Naizmenični prekidač',jup:'Unakrsni prekidač',jbtn:'Taster',lamp:'Sijalično mesto',bell:'Zvonce',out:'Utičnica',line:'Vod sa brojem provodnika'};
 const JSYMD={dc:'Baterija: duža crta je plus (+), kraća minus (−).',rt:'Pravougaonik sa šrafiranim delom i kosom crtom; odatle polaze strujni krugovi.',rk:'Mesto gde se provodnici spajaju i granaju.',src:'Izvor naizmenične struje malog napona za zvonce.',jsw:'Krug sa jednom kosom crtom i jednom kvačicom.',jser:'Krug sa dve kose crte na obe strane, svaka sa kvačicom.',jnp:'Kosa crta kroz krug sa kvačicama na oba kraja.',jup:'Dve ukrštene kose crte sa kvačicama.',jbtn:'Dva kruga jedan u drugom.',lamp:'Mesto gde se postavlja svetiljka.',bell:'Kupola sa jednom nožicom.',out:'Luk sa crtom (monofazna utičnica).',line:'Broj kosih crtica pokazuje broj provodnika: // dvožilni, /// trožilni vod.'};
 const HINT={sw:'<b>prekidač</b> – uključi/isključi',btn:'<b>taster</b> – drži pritisnut',chg:'<b>naizmenični prekidač</b> – prebaci',cross:'<b>unakrsni prekidač</b> – ukrsti',lamp:'<b>sijalicu</b> – izvrni ili zavrni',bat:'<b>bateriju</b> – okreni polove',rheo:'<b>reostat</b> – promeni otpor',ldr:'<b>fotootpornik</b> – svetlo/mrak',out:'<b>utičnicu</b> – priključi aparat',fuse:'<b>pregoreli osigurač</b> – zameni ga',led:'<b>pregorelu LED</b> – zameni je'};
 
+const L2=(...p)=>({p,n:2});
+const NET=()=>P('net','G',40,90,270,{v:230,lbl:'mreža ~230 V',lp:[24,-40,'start']});
 const CATS=['Osnovna strujna kola','Električne instalacije','Merenja i zaštita','Elektronika i motori'];
 const CIRC=[
 {id:'prosto',cat:0,title:'Prosto strujno kolo',kw:'osnovno jednostavno otvoreno zatvoreno kolo baterija sijalica prekidac',vb:[500,370],
@@ -216,45 +218,44 @@ const CIRC=[
  desc:'Kada baterije vežeš redno (plus jedne na minus druge), njihovi naponi se sabiraju: 4,5 V + 4,5 V = 9 V. Voltmetar pokazuje ukupan napon. Sijalica u ovom kolu predviđena je za 9 V.',
  q:'Klikni na jednu bateriju da joj okreneš polove. Šta pokazuje voltmetar?',a:'0 V, jer se naponi suprotno okrenutih baterija poništavaju, pa sijalica ne svetli.'},
 
-{id:'jednopolni',cat:1,title:'Sijalica sa jednopolnim prekidačem',kw:'sijalicno mesto jednopolni prekidac kucna instalacija soba svetlo 230',vb:[540,380],lv:230,lp:60,
- parts:[P('ac','G',80,220,90,{v:230,lbl:'mreža'}),P('fuse','O',170,100,0,{max:10,sub:'10 A'}),P('sw','P',290,100),P('lamp','S',440,220,90,{sub:'60 W'})],
- wires:[[[80,190],[80,100],[140,100]],[[200,100],[260,100]],[[320,100],[440,100],[440,190]],[[440,250],[440,330],[80,330],[80,250]]],init:{on:{P:1}},
- deco:[{t:'L – fazni provodnik',x:230,y:128},{t:'N – nulti provodnik',x:260,y:318}],
+{id:'jednopolni',cat:1,title:'Sijalica sa jednopolnim prekidačem',kw:'sijalicno mesto jednopolni prekidac kucna instalacija soba svetlo 230',vb:[520,400],lv:230,lp:60,
+ parts:[NET(),P('fuse','O',110,120,0,{max:10,sub:'10 A'}),P('sw','P',260,280,90),P('lamp','S',440,90,90,{sub:'60 W'})],
+ wires:[[[40,60],[440,60]],[[40,120],[80,120]],[[140,120],[260,120],[260,250]],[[260,310],[260,340],[440,340],[440,120]]],init:{on:{P:1}},
  desc:'Osnovno kolo kućne instalacije. Fazni provodnik (L) od razvodne table, preko osigurača, vodi se na prekidač, a od prekidača do sijalice. Nulti provodnik (N) ide direktno na sijalicu. Prekidač se uvek vezuje na fazni provodnik.',
  q:'Zašto se prekidač vezuje na fazni, a ne na nulti provodnik?',a:'Da bi posle isključenja sijalica i grlo bili bez napona, pa je zamena sijalice bezbedna.',
- jp:{vb:[520,250],sym:[{t:'rt',x:60,y:140,lbl:'razvodna tabla',lp:[0,36]},{t:'rk',x:250,y:140,lbl:'RK',lp:[16,24,'start']},{t:'jsw',x:250,y:55,act:'sw:P',lbl:'P',lp:[-16,5,'end']},{t:'lamp',x:430,y:140,lk:['S'],lbl:'S 60 W',lp:[0,34]}],
-  ln:[{p:[[80,140],[245,140]],n:2},{p:[[250,135],[250,62]],n:2},{p:[[255,140],[420,140]],n:2}]}},
-{id:'serijski',cat:1,title:'Serijski (luster) prekidač',kw:'serijski luster prekidac dve grupe sijalica',vb:[600,380],lv:230,lp:60,
- parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('sw','P1',180,100),P('sw','P2',180,170),P('lamp','S1',520,230,90),P('lamp','S2',320,230,90),P('lamp','S3',420,230,90)],
- wires:[[[80,210],[80,100],[150,100]],[[150,100],[150,170]],[[210,100],[520,100],[520,200]],[[210,170],[320,170],[420,170],[420,200]],[[320,170],[320,200]],[[520,260],[520,330],[420,330],[320,330],[80,330],[80,270]],[[420,260],[420,330]],[[320,260],[320,330]]],init:{on:{P1:1}},
- deco:[{r:[128,48,104,146]},{t:'serijski prekidač',x:180,y:212}],
- desc:'Serijski prekidač ima dva prekidača u jednom kućištu i služi za luster sa dve grupe sijalica. Prekidačem P1 pališ sijalicu S1, prekidačem P2 sijalice S2 i S3, a oba zajedno pale ceo luster. Od razvodne kutije do prekidača idu tri provodnika: fazni dovod i dva izlaza.',
- q:'Koliko provodnika ide od razvodne kutije do lustera i zašto?',a:'Tri: dva fazna (po jedan za svaku grupu sijalica) i jedan zajednički nulti provodnik.',
- jp:{vb:[520,250],sym:[{t:'rt',x:60,y:150,lbl:'razvodna tabla',lp:[0,36]},{t:'rk',x:240,y:150,lbl:'RK',lp:[16,24,'start']},{t:'jser',x:240,y:55,act:'ser:P1,P2',lbl:'P1/P2',lp:[-16,5,'end']},{t:'lamp',x:430,y:150,lk:['S1','S2','S3'],lbl:'luster 3 × 60 W',lp:[0,34]}],
-  ln:[{p:[[80,150],[235,150]],n:2},{p:[[240,145],[240,62]],n:3},{p:[[245,150],[420,150]],n:3}]}},
-{id:'naizmenicni',cat:1,title:'Naizmenični (stepenišni) prekidači',kw:'naizmenicni stepenisni prekidac hodnik stepeniste dva mesta korespondentni',vb:[580,380],lv:230,lp:60,
- parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('chg','NP1',170,120),P('chg','NP2',380,120,180),P('lamp','S',500,240,90)],
- wires:[[[80,210],[80,120],[140,120]],[[200,105],[350,105]],[[200,135],[350,135]],[[410,120],[500,120],[500,210]],[[500,270],[500,340],[80,340],[80,270]]],init:{pos:{NP1:1}},
- deco:[{t:'prizemlje',x:170,y:168},{t:'sprat',x:380,y:168},{t:'korespondentni provodnici',x:275,y:96}],
- desc:'Dva naizmenična prekidača omogućavaju da istu sijalicu pališ i gasiš sa dva mesta, na primer u prizemlju i na spratu ili na dva kraja hodnika. Prekidači su povezani sa dva korespondentna provodnika. Sijalica svetli kada su oba prekidača spojena na isti provodnik.',
+ jp:{vb:[520,290],sym:[{t:'part',pid:'O',x:70,y:120},{t:'rk',x:250,y:120},{t:'jsw',x:250,y:230,r:180,act:'sw:P',lbl:'P',lp:[22,5,'start']},{t:'lamp',x:430,y:120,lk:['S'],lbl:'S 60 W',lp:[0,34]}],
+  ln:[L2([100,120],[245,120]),L2([250,125],[250,222]),L2([255,120],[420,120])]}},
+{id:'serijski',cat:1,title:'Serijski prekidač i dve sijalice',kw:'serijski luster prekidac dve sijalice nezavisno',vb:[600,400],lv:230,lp:60,
+ parts:[NET(),P('fuse','O',110,120,0,{max:10,sub:'10 A'}),P('sw','P2',200,280,90,{lp:[-26,4,'end']}),P('sw','P1',260,280,90),P('lamp','S1',420,90,90),P('lamp','S2',520,90,90)],
+ wires:[[[40,60],[420,60],[520,60]],[[40,120],[80,120]],[[140,120],[230,120],[230,240],[200,240],[200,250]],[[230,240],[260,240],[260,250]],[[200,310],[200,345],[520,345],[520,120]],[[260,310],[260,325],[420,325],[420,120]]],init:{on:{P1:1}},
+ deco:[{r:[172,228,116,96]},{t:'serijski prekidač',x:230,y:385}],
+ desc:'Serijski prekidač koristi se kada želimo nezavisno da uključimo jednu ili obe sijalice. Fazni provodnik dovodi se do prekidača, a zatim se grana na dva provodnika koji se nezavisno povezuju na dve sijalice. Nulti provodnik ide direktno na sijalice.',
+ q:'Koliko provodnika ide od razvodne kutije do serijskog prekidača i zašto?',a:'Tri: fazni dovod i dva izlaza, po jedan za svaku sijalicu.',
+ jp:{vb:[580,290],sym:[{t:'part',pid:'O',x:70,y:120},{t:'rk',x:250,y:120},{t:'jser',x:250,y:230,r:180,act:'ser:P1,P2',lbl:'P1/P2',lp:[26,5,'start']},{t:'lamp',x:390,y:120,lk:['S1'],lbl:'S1',lp:[0,34]},{t:'lamp',x:520,y:120,lk:['S2'],lbl:'S2',lp:[0,34]}],
+  ln:[L2([100,120],[245,120]),{p:[[250,125],[250,222]],n:3},{p:[[255,120],[380,120]],n:3},L2([400,120],[510,120])]}},
+{id:'naizmenicni',cat:1,title:'Naizmenični (stepenišni) prekidači',kw:'naizmenicni stepenisni prekidac hodnik stepeniste dva mesta korespondentni',vb:[580,400],lv:230,lp:60,
+ parts:[NET(),P('fuse','O',110,120,0,{max:10,sub:'10 A'}),P('chg','NP1',200,300),P('chg','NP2',420,300,180),P('lamp','S',520,90,90)],
+ wires:[[[40,60],[520,60]],[[40,120],[80,120]],[[140,120],[170,120],[170,300]],[[230,285],[390,285]],[[230,315],[390,315]],[[450,300],[520,300],[520,120]]],init:{pos:{NP1:1}},
+ deco:[{t:'prizemlje',x:200,y:350},{t:'sprat',x:420,y:350},{t:'korespondentni provodnici',x:310,y:276}],
+ desc:'Dva naizmenična prekidača omogućavaju da istu sijalicu pališ i gasiš sa dva mesta, na primer u prizemlju i na spratu. Na jedan prekidač dovodi se faza i povezuje u središnji kontakt, a druge dve žice se povezuju na dva slobodna kontakta. Na drugom prekidaču provodnik koji ide ka sijalici vezuje se na srednji kontakt, a korespondentni na druga dva.',
  q:'Koliko provodnika ide od razvodne kutije do svakog naizmeničnog prekidača?',a:'Tri: fazni provodnik (dovod, odnosno odvod ka sijalici) i dva korespondentna provodnika.',
- jp:{vb:[560,310],sym:[{t:'rk',x:280,y:160,lbl:'RK',lp:[14,26,'start']},{t:'rt',x:60,y:250,lbl:'razvodna tabla',lp:[0,36]},{t:'jnp',x:120,y:78,act:'chg:NP1',lbl:'NP1 prizemlje',lp:[0,-44]},{t:'jnp',x:440,y:78,act:'chg:NP2',lbl:'NP2 sprat',lp:[0,-44]},{t:'lamp',x:280,y:60,lk:['S'],lbl:'S',lp:[20,5,'start']}],
-  ln:[{p:[[80,250],[280,250],[280,165]],n:2},{p:[[275,160],[120,160],[120,86]],n:3},{p:[[285,160],[440,160],[440,86]],n:3},{p:[[280,155],[280,70]],n:2}]}},
-{id:'unakrsni',cat:1,title:'Unakrsni prekidač',kw:'unakrsni prekidac tri mesta hodnik naizmenicni',vb:[620,380],lv:230,lp:60,
- parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('chg','NP1',150,120),P('cross','UP',290,120),P('chg','NP2',430,120,180),P('lamp','S',540,240,90)],
- wires:[[[80,210],[80,120],[120,120]],[[180,105],[260,105]],[[180,135],[260,135]],[[320,105],[400,105]],[[320,135],[400,135]],[[460,120],[540,120],[540,210]],[[540,270],[540,340],[80,340],[80,270]]],init:{pos:{NP1:1}},
- deco:[{t:'mesto 1',x:150,y:168},{t:'mesto 2',x:290,y:168},{t:'mesto 3',x:430,y:168}],
+ jp:{vb:[580,290],sym:[{t:'part',pid:'O',x:70,y:120},{t:'rk',x:200,y:120},{t:'jnp',x:200,y:230,act:'chg:NP1',lbl:'NP1 prizemlje',lp:[-24,5,'end']},{t:'rk',x:370,y:120},{t:'jnp',x:370,y:230,act:'chg:NP2',lbl:'NP2 sprat',lp:[24,5,'start']},{t:'lamp',x:510,y:120,lk:['S'],lbl:'S',lp:[0,34]}],
+  ln:[L2([100,120],[195,120]),{p:[[200,125],[200,222]],n:3},{p:[[205,120],[365,120]],n:3},{p:[[370,125],[370,222]],n:3},L2([375,120],[500,120])]}},
+{id:'unakrsni',cat:1,title:'Unakrsni prekidač',kw:'unakrsni prekidac tri mesta hodnik naizmenicni',vb:[600,400],lv:230,lp:60,
+ parts:[NET(),P('fuse','O',100,120,0,{max:10,sub:'10 A'}),P('chg','NP1',170,300),P('cross','UP',310,300),P('chg','NP2',450,300,180),P('lamp','S',530,90,90)],
+ wires:[[[40,60],[530,60]],[[40,120],[70,120]],[[130,120],[140,120],[140,300]],[[200,285],[280,285]],[[200,315],[280,315]],[[340,285],[420,285]],[[340,315],[420,315]],[[480,300],[530,300],[530,120]]],init:{pos:{NP1:1}},
+ deco:[{t:'mesto 1',x:170,y:352},{t:'mesto 2',x:310,y:352},{t:'mesto 3',x:450,y:352}],
  desc:'Kada svetlo treba paliti sa tri ili više mesta, između dva naizmenična prekidača postavlja se unakrsni. On ukršta ili ispravlja dva korespondentna provodnika, pa svako prebacivanje bilo kog prekidača menja stanje sijalice.',
  q:'Koliko je prekidača potrebno da bi se svetlo palilo sa četiri mesta?',a:'Dva naizmenična i dva unakrsna prekidača.',
- jp:{vb:[600,330],sym:[{t:'rk',x:300,y:180,lbl:'RK',lp:[12,24,'start']},{t:'lamp',x:300,y:60,lk:['S'],lbl:'S',lp:[20,5,'start']},{t:'jnp',x:100,y:78,act:'chg:NP1',lbl:'NP1',lp:[0,-44]},{t:'jnp',x:500,y:78,act:'chg:NP2',lbl:'NP2',lp:[0,-44]},{t:'jup',x:300,y:290,act:'cross:UP',lbl:'UP',lp:[24,5,'start']},{t:'rt',x:110,y:290,lbl:'razvodna tabla',lp:[0,36]}],
-  ln:[{p:[[300,175],[300,70]],n:2},{p:[[295,180],[100,180],[100,86]],n:3},{p:[[305,180],[500,180],[500,86]],n:3},{p:[[300,185],[300,282]],n:4},{p:[[130,284],[296,183]],n:2}]}},
-{id:'uticnica',cat:1,title:'Sijalica i utičnica',kw:'uticnica prikljucnica sijalica prekidac aparat grejalica',vb:[600,380],lv:230,lp:60,
- parts:[P('ac','G',80,240,90,{v:230,lbl:'mreža'}),P('fuse','O',160,100,0,{max:16,sub:'16 A'}),P('sw','P',300,100),P('lamp','S',420,220,90,{sub:'60 W'}),P('out','U',520,220,90,{P:1000})],
- wires:[[[80,210],[80,100],[130,100]],[[190,100],[230,100],[270,100]],[[330,100],[420,100],[420,190]],[[230,100],[230,50],[520,50],[520,190]],[[420,250],[420,330]],[[520,250],[520,330],[420,330],[80,330],[80,270]]],init:{on:{P:1,U:1}},
+ jp:{vb:[620,290],sym:[{t:'part',pid:'O',x:70,y:120},{t:'rk',x:180,y:120},{t:'jnp',x:180,y:230,act:'chg:NP1',lbl:'NP1',lp:[-24,5,'end']},{t:'rk',x:320,y:120},{t:'jup',x:320,y:230,act:'cross:UP',lbl:'UP',lp:[26,5,'start']},{t:'rk',x:460,y:120},{t:'jnp',x:460,y:230,act:'chg:NP2',lbl:'NP2',lp:[24,5,'start']},{t:'lamp',x:570,y:120,lk:['S'],lbl:'S',lp:[0,34]}],
+  ln:[L2([100,120],[175,120]),{p:[[180,125],[180,222]],n:3},{p:[[185,120],[315,120]],n:3},{p:[[320,125],[320,222]],n:4},{p:[[325,120],[455,120]],n:3},{p:[[460,125],[460,222]],n:3},L2([465,120],[560,120])]}},
+{id:'uticnica',cat:1,title:'Sijalica i utičnica',kw:'uticnica prikljucnica sijalica prekidac aparat grejalica',vb:[540,400],lv:230,lp:60,
+ parts:[NET(),P('fuse','O',110,120,0,{max:16,sub:'16 A'}),P('sw','P',220,280,90),P('out','U',300,150,90,{P:1000}),P('lamp','S',460,90,90,{sub:'60 W'})],
+ wires:[[[40,60],[300,60],[460,60]],[[40,120],[80,120]],[[140,120],[220,120],[240,120]],[[220,120],[220,250]],[[300,60],[300,120]],[[300,180],[300,210],[240,210],[240,120]],[[220,310],[220,340],[460,340],[460,120]]],init:{on:{P:1,U:1}},
  desc:'Utičnica je vezana paralelno sa sijaličnim mestom, direktno na fazni i nulti provodnik, pa je uvek pod naponom. Prekidač upravlja samo sijalicom. Klikni na utičnicu da priključiš ili isključiš aparat (grejalicu od 1000 W).',
  q:'Da li je utičnica pod naponom kada je prekidač isključen?',a:'Jeste, jer je vezana ispred prekidača, direktno na fazni provodnik.',
- jp:{vb:[520,310],sym:[{t:'rt',x:60,y:150,lbl:'razvodna tabla',lp:[0,36]},{t:'rk',x:260,y:150,lbl:'RK',lp:[16,24,'start']},{t:'jsw',x:260,y:55,act:'sw:P',lbl:'P',lp:[-16,5,'end']},{t:'lamp',x:440,y:150,lk:['S'],lbl:'S 60 W',lp:[0,34]},{t:'out',x:260,y:262,act:'out:U',lbl:'U',lp:[20,8,'start']}],
-  ln:[{p:[[80,150],[255,150]],n:2},{p:[[260,145],[260,62]],n:2},{p:[[265,150],[430,150]],n:2},{p:[[260,155],[260,254]],n:2}]}},
+ jp:{vb:[540,290],sym:[{t:'part',pid:'O',x:70,y:120},{t:'rk',x:240,y:120},{t:'jsw',x:240,y:230,r:180,act:'sw:P',lbl:'P',lp:[22,5,'start']},{t:'rk',x:340,y:120},{t:'out',x:340,y:230,act:'out:U',lbl:'U',lp:[20,8,'start']},{t:'lamp',x:470,y:120,lk:['S'],lbl:'S 60 W',lp:[0,34]}],
+  ln:[L2([100,120],[235,120]),L2([240,125],[240,222]),{p:[[245,120],[335,120]],n:3},L2([340,125],[340,222]),L2([345,120],[460,120])]}},
 {id:'zvonce',cat:1,title:'Zvonce sa tasterom',kw:'zvonce zvono taster vrata signalizacija',vb:[500,370],
  parts:[P('bat','B',100,200,90,{v:4.5}),P('btn','T',260,100),P('bell','Z',400,200,90)],
  wires:[[[100,170],[100,100],[230,100]],[[290,100],[400,100],[400,170]],[[400,230],[400,300],[100,300],[100,230]]],
@@ -308,7 +309,6 @@ const CIRC=[
 
 
 /* jednopolne šeme za kola bez instalacije */
-const L2=(...p)=>({p,n:2});
 const DC=(x,y)=>({t:'dc',pid:'B',x,y,lp:[0,34]});
 const JP={
 prosto:{vb:[520,250],sym:[DC(60,140),{t:'rk',x:230,y:140},{t:'jsw',x:230,y:55,act:'sw:P',lbl:'P',lp:[-16,5,'end']},{t:'lamp',x:430,y:140,lk:['S'],lbl:'S',lp:[0,34]}],
@@ -354,7 +354,7 @@ function solve(C,S,ds){
   let gnd=-1;const src={};
   for(const c of C.parts){const t=tn[c.id],id=c.id;
     switch(c.t){
-      case'bat':case'ac':{const fl=S.flip[id];const pp=fl?t[1]:t[0],m=fl?t[0]:t[1];E(pp,m,1/RI,c.v,id);src[id]={p:pp,m};if(gnd<0)gnd=m;break}
+      case'bat':case'ac':case'net':{const fl=S.flip[id];const pp=fl?t[1]:t[0],m=fl?t[0]:t[1];E(pp,m,1/RI,c.v,id);src[id]={p:pp,m};if(gnd<0)gnd=m;break}
       case'lamp':if(!S.removed[id])E(t[0],t[1],lpw(C,c)/lv(C,c)**2,0,id);break;
       case'sw':case'btn':if(S.on[id])E(t[0],t[1],SWG,0,id);break;
       case'chg':E(t[0],t[S.pos[id]?2:1],SWG,0,id);break;
@@ -404,6 +404,7 @@ function sym(C,c,S,R){
   switch(c.t){
   case'bat':{const fl=S.flip[id];s=`<g transform="scale(${fl?-1:1},1)">${lead(4)}<path class="s" d="M-4 -17V17"/><path class="s" style="stroke-width:6;stroke-linecap:butt" d="M5 -8V8"/></g>`;
     const a=rotp(fl?18:-18,16,c.r),b=rotp(fl?-18:18,16,c.r);u=`<text class="pm" x="${a[0]}" y="${a[1]+5}">+</text><text class="pm" x="${b[0]}" y="${b[1]+5}">−</text>`;break}
+  case'net':u=`<text class="lbl" x="-8" y="-25" text-anchor="end">N</text><text class="lbl" x="-8" y="35" text-anchor="end">L</text>`;break;
   case'ac':s=lead(14)+`<circle class="s f" r="14"/><path class="s" d="M-8 0q4 -9 8 0t8 0"/>`;break;
   case'lamp':{const rem=S.removed[id];const b=R&&!rem?bri(C,c,R):0;const on=b>0.08;
     let g='';if(on){const k=Math.min(b,1.4);g=`<circle class="glow" r="${14+11*k}" opacity="${Math.min(.9,.25+.5*k)}"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8,r1=17+3*k,r2=22+6*k;g+=`<path class="ray" d="M${dec2(Math.cos(a)*r1)} ${dec2(Math.sin(a)*r1)}L${dec2(Math.cos(a)*r2)} ${dec2(Math.sin(a)*r2)}"/>`}}
@@ -430,7 +431,7 @@ function sym(C,c,S,R){
 const dec2=x=>Math.round(x*10)/10;
 const CLICK={sw:1,btn:1,chg:1,cross:1,lamp:1,bat:1,rheo:1,ldr:1,out:1};
 function subText(C,c,S,R){const id=c.id;
-  switch(c.t){case'bat':case'ac':return[(c.t==='ac'?'~':'')+dec(c.v,c.v%1?1:0)+' V','sub'];
+  switch(c.t){case'net':return null;case'bat':case'ac':return[(c.t!=='bat'?'~':'')+dec(c.v,c.v%1?1:0)+' V','sub'];
   case'amm':return[fI(Math.abs(R.I[id]||0)),'ro'];
   case'volt':{const t=R.tn[id];return[fV(R.V[t[0]]-R.V[t[1]]),'ro']}
   case'rheo':return['R = '+Math.round(c.R*rpos(S,id)/4)+' Ω','ro'];
@@ -462,7 +463,7 @@ function wireNets(C,S){
     if(c.t==='chg')u(t[0],t[S.pos[c.id]?2:1]);
     if(c.t==='cross'){if(S.pos[c.id]){u(t[0],t[3]);u(t[1],t[2])}else{u(t[0],t[2]);u(t[1],t[3])}}
     if(c.t==='amm')u(t[0],t[1]);}
-  const src=C.parts.filter(c=>c.t==='bat'||c.t==='ac').map(c=>{const t=terms(c),fl=S.flip[c.id];return{p:fl?t[1]:t[0],m:fl?t[0]:t[1]}});
+  const src=C.parts.filter(c=>c.t==='bat'||c.t==='ac'||c.t==='net').map(c=>{const t=terms(c),fl=S.flip[c.id];return{p:fl?t[1]:t[0],m:fl?t[0]:t[1]}});
   const ns=new Set();for(const s of src){const m=f(k(s.m));if(!src.some(o=>f(k(o.p))===m))ns.add(m)}
   return{isN:p=>ns.has(f(k(p)))};
 }
@@ -507,6 +508,7 @@ function jsym(s,S,R,C){
   case'out':g=`<path class="s" d="M0 -8V-2M-11 10A12 12 0 0 1 11 10"${S.on[id]?' style="stroke:var(--cur);stroke-width:3"':''}/>`;break;
   }
   const cl=!!s.act;
+  if(s.r)g=`<g transform="rotate(${s.r})">${g}</g>`;
   let o=`<g transform="translate(${s.x},${s.y})"${cl?` class="click" tabindex="0" role="button" data-act="${s.act.replace(/^(\w+)/,m=>m==='ser'?'ser':m)}" aria-label="${JNAMES[s.t]}"`:''}>${cl?'<rect class="hit" x="-24" y="-24" width="48" height="48" rx="6"/>':''}${g}</g>`;
   if(s.lbl){const lp=s.lp||[0,28,'middle'];o+=`<text class="lbl" x="${s.x+lp[0]}" y="${s.y+lp[1]}" text-anchor="${lp[2]||'middle'}">${s.lbl}</text>`;
     let st='';if(s.t==='jnp')st='položaj '+((S.pos[id]?1:0)+1);else if(s.t==='jup')st=S.pos[id]?'ukršten':'ravan';else if(s.t==='jser')st=`${S.on[L[0]]?'uklj.':'isklj.'} / ${S.on[L[1]]?'uklj.':'isklj.'}`;else if(s.t==='jsw')st=S.on[id]?'uključen':'isključen';else if(s.t==='jbtn')st=S.on[id]?'pritisnut':'';else if(s.t==='out')st=S.on[id]?'aparat uključen':'';
@@ -528,7 +530,7 @@ function drawJP(C,S,R){const J=C.jp,[w,h]=J.vb;let g=grid('g1',w,h);J.ln.forEach
 function status(C,S,R){const rows=[];
   for(const c of C.parts){const id=c.id,i=Math.abs(R.I[id]||0);let t='',st='';
     switch(c.t){
-    case'bat':case'ac':{const s=R.src[id],vt=R.V[s.p]-R.V[s.m];t=`${fV(vt)} · ${fI(Math.abs(R.I[id]||0))}`;if(vt<0.5*c.v){t='kratak spoj! '+t;st='bad'}break}
+    case'bat':case'ac':case'net':{const s=R.src[id],vt=R.V[s.p]-R.V[s.m];t=`${fV(vt)} · ${fI(Math.abs(R.I[id]||0))}`;if(vt<0.5*c.v){t='kratak spoj! '+t;st='bad'}break}
     case'lamp':{if(S.removed[id]){t='izvrnuta';st='off';break}const b=bri(C,c,R);t=b<.08?'ne svetli':b>1.3?`prejako (${pc(b)}), pregoreće`:b>.85?'svetli punim sjajem':`svetli slabije (${pc(b)})`;st=b<.08?'off':b>1.3?'bad':'on';break}
     case'motor':{const x=R.I[id]||0;t=Math.abs(x)>.05?`radi, okreće se ${x>0?'udesno':'ulevo'}`:'ne radi';st=Math.abs(x)>.05?'on':'off';break}
     case'bell':t=i>.05?'zvoni':'ne zvoni';st=i>.05?'on':'off';break;
